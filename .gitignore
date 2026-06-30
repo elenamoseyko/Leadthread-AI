@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+.DS_Store
+
+# Generated output
+output/
+
+# Optional: ignore local database if reviewers should regenerate it
+# data/leadthread.db

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "msg_001",
+    "sender": "aria.sterling@aetherdynamics.com",
+    "recipient": "sales@leadthread.ai",
+    "subject": "Inquiry: Enterprise Solutions for Aether Dynamics",
+    "body": "Hello LeadThread Team, I am the Director of Cloud Operations at Aether Dynamics. We are evaluating platforms for our automation workflows and would love to set up a Zoom call to discuss your enterprise capabilities. Can you share details on pricing and compliance? Best, Aria",
+    "timestamp": "2026-06-25T10:00:00Z"
+  },
+  {
+    "id": "msg_002",
+    "sender": "james.mercer@leadthread.ai",
+    "recipient": "aria.sterling@aetherdynamics.com",
+    "subject": "Re: Inquiry: Enterprise Solutions for Aether Dynamics",
+    "body": "Hi Aria, thank you for reaching out. We would love to discuss this with you. Let's schedule a Zoom call for tomorrow, June 26th, at 11 AM Eastern Time. Looking forward to it! Best, James",
+    "timestamp": "2026-06-25T11:30:00Z"
+  },
+  {
+    "id": "msg_003",
+    "sender": "newsletter@techinsights.com",
+    "recipient": "sales@leadthread.ai",
+    "subject": "Weekly Tech Insights: The Future of Serverless Architectures",
+    "body": "Hello subscribers, in this week's issue we dive deep into serverless compute trends and how edge databases are scaling. Read more at our site...",
+    "timestamp": "2026-06-25T13:00:00Z"
+  },
+  {
+    "id": "msg_004",
+    "sender": "catering@bitesizefoods.com",
+    "recipient": "sales@leadthread.ai",
+    "subject": "Corporate Catering Packages for LeadThread Office",
+    "body": "Hi LeadThread team, BiteSize Foods is offering discounted corporate lunch packages in your area this month. Let us know if you want a free sample platter delivered next Tuesday. Thanks, Clara",
+    "timestamp": "2026-06-25T14:45:00Z"
+  },
+  {
+    "id": "msg_005",
+    "sender": "james.mercer@leadthread.ai",
+    "recipient": "aria.sterling@aetherdynamics.com",
+    "subject": "LeadThread Enterprise Pricing Sheet - Aether Dynamics",
+    "body": "Hi Aria, great speaking with you and David today. As promised, I have attached our standard Enterprise pricing document detailing tier options. Please let me know if you have any questions. Best, James",
+    "timestamp": "2026-06-26T18:00:00Z"
+  },
+  {
+    "id": "msg_006",
+    "sender": "james.mercer@leadthread.ai",
+    "recipient": "aria.sterling@aetherdynamics.com",
+    "subject": "Following up: LeadThread Enterprise Pricing - Aether Dynamics",
+    "body": "Hi Aria, I wanted to follow up and see if you and David had a chance to review the Enterprise pricing sheet I sent over last week. Let me know if you would like to schedule some time to discuss your feedback or next steps. Best, James",
+    "timestamp": "2026-06-29T18:00:00Z"
+  }
+]

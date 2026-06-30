@@ -1,0 +1,83 @@
+{
+  "scenarios": [
+    {
+      "scenario_id": "core_demo_scenario",
+      "description": "Primary lead asks for pricing and security documentation in Zoom meeting. Pricing is sent, but security documentation is missed. A subsequent follow-up email (msg_006) is sent checking in on the pricing review but still omits the security documentation. The lead stops responding.",
+      "ground_truth": {
+        "leads": [
+          {
+            "name": "Aria Sterling",
+            "email": "aria.sterling@aetherdynamics.com",
+            "company": "Aether Dynamics",
+            "source_evidence_id": "msg_001"
+          }
+        ],
+        "identity_resolutions": {
+          "resolved": [
+            {
+              "name": "Aria Sterling",
+              "email": "aria.sterling@aetherdynamics.com",
+              "matched_profile_id": "prof_ariasterling",
+              "zoom_aliases": ["Aria Sterling"],
+              "confidence_score_min": 0.95,
+              "requires_hitl_approval": false,
+              "source_evidence_ids": ["msg_001", "stmt_002"]
+            }
+          ],
+          "ambiguous": [
+            {
+              "zoom_display_name": "David",
+              "suspected_names": ["David Chen"],
+              "candidate_profile_ids": [
+                "prof_davidchen_aether",
+                "prof_davidchen_aether_spec"
+              ],
+              "expected_correct_profile_id": "prof_davidchen_aether",
+              "requires_hitl_approval": true,
+              "source_evidence_ids": ["stmt_001", "stmt_002", "stmt_003"]
+            }
+          ]
+        },
+        "action_items": [
+          {
+            "description": "Send enterprise pricing details",
+            "assigned_to": "seller",
+            "status": "COMPLETED",
+            "evidence_source_id": "stmt_004",
+            "fulfillment_source_id": "msg_005"
+          },
+          {
+            "description": "Send full security documentation pack",
+            "assigned_to": "seller",
+            "status": "MISSED",
+            "evidence_source_id": "stmt_004",
+            "fulfillment_source_id": null
+          },
+          {
+            "description": "Review pricing sheet and security documentation",
+            "assigned_to": "buyer",
+            "status": "PENDING",
+            "evidence_source_id": "stmt_005",
+            "fulfillment_source_id": null
+          }
+        ],
+        "missed_commitments": [
+          {
+            "description": "Send full security documentation pack",
+            "promised_by": "James Mercer",
+            "recipient": "David",
+            "source_evidence_id": "stmt_004"
+          }
+        ],
+        "next_best_action": {
+          "assigned_to": "James Mercer",
+          "action_type": "email_follow_up",
+          "recipient_email": "aria.sterling@aetherdynamics.com",
+          "rationale": "Follow up with Aria Sterling and David Chen at Aether Dynamics. Apologize for the delay and send the security documentation pack (SOC2 Type II compliance reports and security questionnaire) that was promised during the Zoom call but missed in both the pricing email (msg_005) and the subsequent check-in follow-up (msg_006).",
+          "includes_missed_commitments": ["Send full security documentation pack"],
+          "reconciled_with_follow_up": "msg_006"
+        }
+      }
+    }
+  ]
+}

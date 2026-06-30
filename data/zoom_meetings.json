@@ -1,0 +1,40 @@
+[
+  {
+    "id": "zoom_101",
+    "meeting_date": "2026-06-26T15:00:00Z",
+    "summary": "Initial technical and commercial alignment meeting with Aether Dynamics.",
+    "participants": ["James Mercer", "Aria Sterling", "David"],
+    "transcript": [
+      {
+        "id": "stmt_001",
+        "speaker": "James Mercer",
+        "timestamp": "00:01:00",
+        "text": "Hi Aria, thanks for hopping on. I see we have David here as well."
+      },
+      {
+        "id": "stmt_002",
+        "speaker": "Aria Sterling",
+        "timestamp": "00:01:15",
+        "text": "Yes, David is joining to cover our security requirements."
+      },
+      {
+        "id": "stmt_003",
+        "speaker": "David",
+        "timestamp": "00:01:45",
+        "text": "Hi James. We are migrating our core infrastructure to the cloud, and security is our top priority. We need to see your SOC2 Type II compliance reports and security questionnaire before moving forward."
+      },
+      {
+        "id": "stmt_004",
+        "speaker": "James Mercer",
+        "timestamp": "00:02:10",
+        "text": "Absolutely, David. I will send over our full security documentation pack by the end of today. I'll also send our enterprise pricing details."
+      },
+      {
+        "id": "stmt_005",
+        "speaker": "Aria Sterling",
+        "timestamp": "00:15:30",
+        "text": "Perfect. If we can get that security documentation and the pricing sheet, we will review them next week and let you know if we can proceed."
+      }
+    ]
+  }
+]

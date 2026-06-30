@@ -1,0 +1,32 @@
+[
+  {
+    "id": "prof_ariasterling",
+    "name": "Aria Sterling",
+    "company": "Aether Dynamics",
+    "title": "Director of Cloud Operations",
+    "experience": [
+      "Director of Cloud Operations @ Aether Dynamics (3 years)",
+      "Senior Infrastructure Lead @ Zenith Systems (4 years)"
+    ]
+  },
+  {
+    "id": "prof_davidchen_aether",
+    "name": "David Chen",
+    "company": "Aether Dynamics",
+    "title": "Principal Security Architect",
+    "experience": [
+      "Principal Security Architect @ Aether Dynamics (2 years)",
+      "Security Analyst @ SecureRoute (5 years)"
+    ]
+  },
+  {
+    "id": "prof_davidchen_aether_spec",
+    "name": "David Chen",
+    "company": "Aether Dynamics",
+    "title": "Senior Cloud Security Specialist",
+    "experience": [
+      "Senior Cloud Security Specialist @ Aether Dynamics (1 year)",
+      "Information Security Engineer @ Titan Tech (3 years)"
+    ]
+  }
+]
