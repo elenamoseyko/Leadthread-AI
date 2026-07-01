@@ -160,29 +160,7 @@ When running `python run.py`, the console should output:
 
 ---
 
-## 13. Screenshots / Media
-
-### System Architecture
-![System Architecture](ARCHITECTURE.png)
-
-### Antigravity Build Workspace
-![Antigravity Build Workspace](Antigravity%20Requirements.png)
-
-### MCP-Style Local Tool Boundary
-![MCP-Style Local Tool Boundary](MCP%20Server.png)
-
-### Agent Skills Logic
-![Agent Skills Logic](Skills.png)
-
-### CLI Demo Output
-![CLI Demo Output](output_identities.png)
-
-### Test Suite Verification
-![Test Suite Verification](output_idiscovertests.png)
-
----
-
-## 14. Future Improvements
+## 13. Future Improvements
 *   **Interactive CLI Resume:** Replacing simulated resumes with real-time terminal prompt dropdowns for selecting profiles.
 *   **Staged Review Dashboard:** A simple local python dashboard using `http.server` to visually review and approve staged database changes.
 *   **Attachment Verification:** Extending the citation validator to check for file attachments in emails to verify document size and headers.
