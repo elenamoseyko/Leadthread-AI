@@ -1,31 +1,50 @@
 # LeadThread AI
 
-A local, security-first multi-agent system built on the Google Agent Development Kit (ADK) 2.0 workflow concepts to process synthetic client interactions, audit action items, reconcile commitments, and draft personalized follow-ups.
+A safety-first multi-agent workflow prototype demonstrating how to safely audit post-call sales commitments, stage database updates, and draft follow-up communications without risk of automated action.
 
 ---
 
 ## 1. Short Description
-LeadThread AI orchestrates a pipeline of five specialized agents to ingest synthetic sales interaction data, map identities across platforms, detect verbal buyer/seller commitments, audit missed commitments, and draft human-reviewed follow-up communications.
-
-## 2. Problem Statement
-In enterprise sales, deals frequently stall due to missed commitments made during live alignment calls (e.g., promising to send security compliance documents, whitepapers, or custom pricing tiers). Checking follow-up logs manually is error-prone, and resolving speaker identities across Zoom meetings and CRM records is difficult. Automatic workflows risk writing bad data to CRMs or sending emails directly to customers without human overview, presenting a clear compliance and reputation threat.
-
-## 3. Demo Scenario
-Our core demo scenario simulates the following journey:
-1. **Inbound inquiry**: Aria Sterling from Aether Dynamics inquires about LeadThread enterprise solutions (`msg_001`).
-2. **Scheduling**: The seller, James Mercer, schedules a call (`msg_002`).
-3. **Zoom Alignment Meeting**: Aria Sterling and a colleague named David join a technical alignment call (`zoom_101`). During the meeting:
-   - The seller (James) commits to send a pricing sheet and a security compliance documentation pack (`stmt_004`).
-   - The buyer (Aria) commits to review these items next week (`stmt_005`).
-4. **Fulfillment check**: 
-   - The seller sends the pricing sheet (`msg_005`).
-   - The seller sends a later check-in follow-up (`msg_006`) but forgets to include the security pack.
-5. **Detection**: LeadThread AI detects that the security documentation commitment is `MISSED`, halts due to David's ambiguous identity (two David Chen profiles exist at Aether Dynamics), prompts human verification, stages CRM task updates, and drafts a recovery email.
+LeadThread AI is a local multi-agent system prototype built on **ADK-style workflow concepts** that ingests sales interactions, maps professional profiles, resolves names, checks commitments, stages CRM modifications, and drafts follow-up messages for human verification.
 
 ---
 
-## 4. Architecture Overview
+## 2. Track
+*   **Track:** Agents for Business
+*   **Business Impact:** In modern sales environments, account executives (AEs) and sales representatives handle high volumes of customer meetings. Busy schedules lead to forgotten follow-up commitments (e.g., sending security documentation, custom references, or pricing sheets). These missed commitments result in stalled deals, pipeline risk, and lost revenue. LeadThread AI automates the tedious audit work of tracking these commitments while employing strict sandboxing and approval checks to eliminate the operational and compliance risks of autonomous AI agents.
 
+---
+
+## 3. Problem Statement
+*   **Missed Commitments:** Sales teams regularly miss promised follow-up actions after customer calls.
+*   **Error-Prone Auditing:** Manually checking communication history across emails, meeting notes, and CRM records to verify compliance is slow and inaccurate.
+*   **Autonomous Liability:** Directly deploying autonomous AI agents with write access to live CRMs or external messaging APIs introduces significant risks, including incorrect database mutations and unauthorized customer email communications.
+
+---
+
+## 4. Solution
+*   **Workflow Prototype:** LeadThread AI implements a safety-first multi-agent workflow to scan interactions and identify missed sales commitments.
+*   **Local Sandboxing:** The system relies on **synthetic emails**, **Zoom-style meeting notes**, **mock professional profiles**, and a **local SQLite CRM**.
+*   **Human Governance:** The workflow restricts all operations. Instead of mutating live tables directly, it stages CRM updates in a buffer table and drafts evidence-backed recovery messages to local text files for manual human review and sending.
+
+---
+
+## 5. Demo Scenario
+The system demonstrates this solution through a pre-configured workflow journey:
+1.  **Inbound Inquiry:** Aria Sterling sends an email inquiring about an enterprise sales solution (`msg_001`).
+2.  **Zoom-style Meeting:** Aria and a colleague named "David" join a technical alignment call (`zoom_101`). During this meeting:
+    *   The seller (James Mercer) verbally promises to send a pricing sheet and a security compliance documentation pack (`stmt_004`).
+    *   The buyer (Aria) commits to review these documents next week (`stmt_005`).
+3.  **Fulfillment Check:** The seller sends the pricing sheet (`msg_005`) and a follow-up email (`msg_006`) but forgets to include the security compliance pack.
+4.  **Ambiguity Identification:** When processing the Zoom transcript, the workflow identifies "David" but finds two matching David Chen profiles at Aether Dynamics.
+5.  **Human-in-the-Loop (HITL) Checkpoint:** Rather than guessing, the system halts execution. Once the user resolves the identity of David, the workflow resumes.
+6.  **Reconciliation & Staging:** The system marks the pricing commitment as `COMPLETED` and the security pack commitment as `MISSED`. It stages CRM task updates and generates a local recovery draft.
+
+---
+
+## 6. Architecture Overview
+
+### Workflow Flowchart
 ```mermaid
 flowchart TD
     Start([Start]) --> Ingest[Step: Ingest Data]
@@ -52,88 +71,119 @@ flowchart TD
     CommitState --> End([End])
 ```
 
-The system uses a graph-like workflow composition in which specialized agent nodes perform tasks over a shared state. Human-in-the-Loop (HITL) checkpoints are embedded natively to pause and resume workflow executions.
-
-## 5. Agent Roles
-1. **Lead Discovery Agent**: Extracts lead records and contexts from raw inbound communication histories.
-2. **Identity Resolution Agent**: Reconciles speaker names and profiles across Zoom displays and professional profile databases, identifying ambiguities.
-3. **Meeting Intelligence Agent**: Extracts challenges, objections, and commitments from Zoom meeting transcripts.
-4. **CRM and Action Item Agent**: Cross-checks commitment fulfillments against email histories and stages CRM task modifications.
-5. **Strategy Agent**: Formulates follow-up next steps and drafts the recovery email body.
-
-## 6. Data Sources
-*   **Emails Inbox**: Synthetic JSON file (`data/emails_inbox.json`) simulating incoming and outgoing messages.
-*   **Zoom Transcripts**: Synthetic JSON file (`data/zoom_meetings.json`) containing call timestamps and dialog entries.
-*   **Professional Profiles**: Synthetic JSON file (`data/professional_profiles.json`) representing local records.
-*   **CRM Database**: Local SQLite database (`data/leadthread.db`) containing accounts, contacts, opportunities, interactions, and tasks.
-
-## 7. MCP/Local Tool Layer
-Separation of concerns is maintained via local Model Context Protocol (MCP) helper functions in `mcp_server/server.py`:
-*   `read_emails()`, `read_zoom_meetings()`, `read_professional_profiles()`: Read-only access to synthetic JSON files.
-*   `get_crm_records(table_name, filters)`: Read-only SQL queries to the local SQLite database.
-*   `stage_crm_updates(updates)`: Safely writes proposed changes *only* to the `staged_updates` table (acting as a write buffer).
-*   `commit_crm_updates(ids, approved=True)`: Actually updates CRM tables *only* after human authorization is verified (`approved=True`).
-*   `save_email_draft(payload)`: Saves output follow-up messages locally to `/output/email_draft_human.txt`.
-
-## 8. Human-in-the-Loop Safety Design
-*   **Ambiguity Isolation**: If name matching returns multiple candidates (e.g. multiple "David Chen" profiles at the target account in security roles), the workflow halts and prompts for a human resolution.
-*   **Write Buffering**: Agents cannot directly modify the CRM tables. All database writes are staged in `staged_updates` and require explicit programmatic validation.
-*   **No Auto-Send**: The system does not connect to external SMTP servers. Draft follow-up emails are saved to local files for human editing and sending.
-
-## 9. Evidence/Audit Design
-Decisions and outputs are verifiable. A deterministic post-validation node verifies that all proposed staged updates or strategies are explicitly linked to direct sources (citing either a specific message ID like `msg_001` or a transcript statement ID like `stmt_004`). The final report outputs a complete sequence of cited evidence.
+### The Five-Agent Team
+*   **Lead Discovery Agent:** Scans raw inbox histories to extract lead accounts, contacts, and context.
+*   **Identity Resolution Agent:** Cross-references meeting participant names with profile databases to identify and resolve ambiguities.
+*   **Meeting Intelligence Agent:** Parses meeting dialogue to identify specific buyer and seller commitments.
+*   **CRM and Action Item Agent:** Compares extracted commitments against email histories to audit fulfillment status.
+*   **Strategy Agent:** Computes the next best action and writes a localized follow-up draft.
 
 ---
 
-## 10. How to Run
-
-### Prerequisite: Python Environment
-The project runs strictly on the **Python standard library** with no external package requirements (no `pip install` required).
-
-### 10.1. Initialize the SQLite CRM Database
-Create tables and seed the database with initial records:
-```powershell
-python data/init_db.py
-```
-
-### 10.2. Run the Workflow Integration Demo
-Run the CLI demo showing the initial run, the HITL pause, the simulated human resolution, and the execution to completion:
-```powershell
-python run.py
-```
-
-### 10.3. Run Automated Unit & Integration Tests
-Execute all validation suites:
-```powershell
-python -m unittest discover tests
-```
+## 7. Course Concepts Demonstrated
+*   **Multi-Agent Workflow:** Decomposes complex auditing responsibilities across five distinct agent roles sharing a common execution state.
+*   **ADK-Style Workflow Orchestration:** Uses step-based graph execution with conditional transitions, pauses, and HITL resume triggers.
+*   **MCP-Style Local Tool Boundary:** Uses a strict Model Context Protocol helper module to abstract and gate file reads/writes and CRM queries.
+*   **Agent Skills:** Encapsulates modular decision patterns (e.g., name similarity checks, commitment extraction, email matching) in clean, testable files.
+*   **Human-in-the-Loop Approval:** Pauses workflow execution natively when identity confidence falls below 90%, prompting for manual resolution.
+*   **Security Features:** Zero external network dependency, synthetic data-only sandboxing, and no external email client connections.
+*   **Evidence Grounding:** Programmatic validation ensures that every staged CRM task or strategy recommendation is grounded in and cited back to a specific synthetic message ID (`msg_XXX`) or transcript statement ID (`stmt_XXX`).
+*   **Local Evaluation Tests:** Complete offline regression testing verifying system performance without cloud costs.
+*   **Antigravity-Assisted Development:** I built and iterated on this project in Antigravity, using its agent workflow to scaffold files, validate tests, and review changes step by step.
 
 ---
 
-## 11. Expected Demo Output Summary
-When you run `python run.py`, the CLI will output:
-1. **Phase 1 (Initial run)**:
-   - Identifies lead `Aria Sterling` from `msg_001`.
-   - Resolves Aria to profile `prof_ariasterling`.
-   - Prints a warning and halts because participant `David` matches both `prof_davidchen_aether` and `prof_davidchen_aether_spec`.
-2. **Phase 2 (Simulated HITL resume)**:
-   - Resolves `David` to `prof_davidchen_aether`.
-   - Reconciles pricing details as `COMPLETED` (via `msg_005`).
-   - Reconciles security compliance pack as `MISSED` (omitted in `msg_005` and `msg_006`).
-   - Recommends the follow-up strategy.
-   - Shows staged CRM writes to `staged_updates`.
-   - Saves the draft follow-up to `output/email_draft_human.txt`.
-   - Outputs cited evidence: `msg_001`, `msg_005`, `msg_006`, `stmt_004`, `stmt_005`.
+## 8. Data Sources
+The prototype uses strictly local, synthetic data files located in the `data/` directory:
+- **Synthetic Emails:** [`data/emails_inbox.json`](data/emails_inbox.json) - Mock email exchanges.
+- **Zoom-style Meeting Notes:** [`data/zoom_meetings.json`](data/zoom_meetings.json) - Mock dialogue transcripts.
+- **Mock Professional Profiles:** [`data/professional_profiles.json`](data/professional_profiles.json) - Mock company personnel directories.
+- **Local SQLite CRM:** [`data/leadthread.db`](data/leadthread.db) - Local database tracking accounts, contacts, and opportunities.
 
 ---
 
-## 12. Security Limitations
-*   **Synthetic Data Only**: All databases, profiles, and inboxes are strictly local mock structures.
-*   **No live integrations**: No connection to real Gmail, Zoom, or LinkedIn services.
-*   **No Auto-Send API**: Zero code paths exist to automatically send emails.
-*   **Local Only**: No web-facing interfaces or cloud dependencies.
+## 9. MCP-Style Local Tool Layer
+The Model Context Protocol gatekeeper module [`mcp_server/server.py`](mcp_server/server.py) isolates application data access:
+*   `read_emails()`: Reads raw synthetic email JSON datasets.
+*   `read_zoom_meetings()`: Reads raw Zoom-style meeting note JSON datasets.
+*   `read_professional_profiles()`: Reads mock professional profile JSON datasets.
+*   `get_crm_records(table_name, filters)`: Submits read-only SQL queries to the local SQLite database.
+*   `stage_crm_updates(updates)`: Writes proposed CRM changes *only* to a staging write-buffer table (`staged_updates`).
+*   `commit_crm_updates(ids, approved)`: Commits staged rows to main tables *only* after human verification is confirmed.
+*   `save_email_draft(payload)`: Writes the follow-up text file safely to the local filesystem.
 
-## 13. Future Improvements
-*   Implement real-time terminal input prompt loops in `run.py` to allow live CLI selection of ambiguous identities.
-*   Extend the citation validator to programmatically parse PDF security documentation attachments to check if the file format matches requirements.
-*   Integrate a local web interface using Python's built-in `http.server` to allow visual review of the staged CRM database updates.
+---
+
+## 10. Security and Safety Design
+*   **Synthetic Data Only:** The system runs completely offline. It does not use real-world user credentials, API keys, or cloud endpoints.
+*   **No Live Integrations:** The prototype contains no connection capability to live Gmail, Zoom, LinkedIn, Salesforce, HubSpot, or real external CRMs.
+*   **No Auto-Send:** Zero capability to send emails. Drafts are written strictly to local files.
+*   **Staged CRM Writes:** Agents are physically barred from mutating the CRM. They write to the `staged_updates` table, which acts as a read-only buffer table for live application processes.
+*   **HITL Verification:** Critical decision-points (like name ambiguities) and outbound actions require human review.
+*   **Auditable Citations:** Outputs are validated programmatically to ensure every recommendation links directly to verified source IDs.
+
+---
+
+## 11. Setup and Run Instructions
+
+### Prerequisites
+*   Python 3.8+ (standard library only; no external package installations or `pip install` required).
+
+### Steps
+1.  **Initialize the local SQLite CRM:**
+    ```powershell
+    python data/init_db.py
+    ```
+2.  **Run the Workflow Integration Demo:**
+    ```powershell
+    python run.py
+    ```
+3.  **Run Automated Verification Tests:**
+    ```powershell
+    python -m unittest discover tests
+    ```
+
+---
+
+## 12. Expected Demo Output
+When running `python run.py`, the console should output:
+*   **Detected Lead:** Aria Sterling (Company: Aether Dynamics, Source: `msg_001`).
+*   **Ambiguous David Identity:** A warning that name "David" matches two candidate profile IDs.
+*   **HITL Pause:** Notice that workflow execution is paused awaiting human resolution.
+*   **Simulated Approval:** Resolving David to `prof_davidchen_aether` and resuming.
+*   **Reconciled Actions:**
+    *   Pricing details marked `COMPLETED` (evidence: `msg_005`).
+    *   Security compliance documentation marked `MISSED` (evidence: omitted in `msg_005` and `msg_006`).
+*   **Staged CRM Updates:** Details of task updates staged to `staged_updates` table.
+*   **Draft Email Path:** Generated text saved to `output/email_draft_human.txt`.
+*   **Evidence Grounding:** Citation of verified source IDs: `msg_001`, `msg_005`, `msg_006`, `stmt_004`, `stmt_005`.
+
+---
+
+## 13. Screenshots / Media
+
+### System Architecture
+![System Architecture](ARCHITECTURE.png)
+
+### Antigravity Build Workspace
+![Antigravity Build Workspace](Antigravity%20Requirements.png)
+
+### MCP-Style Local Tool Boundary
+![MCP-Style Local Tool Boundary](MCP%20Server.png)
+
+### Agent Skills Logic
+![Agent Skills Logic](Skills.png)
+
+### CLI Demo Output
+![CLI Demo Output](output_identities.png)
+
+### Test Suite Verification
+![Test Suite Verification](output_idiscovertests.png)
+
+---
+
+## 14. Future Improvements
+*   **Interactive CLI Resume:** Replacing simulated resumes with real-time terminal prompt dropdowns for selecting profiles.
+*   **Staged Review Dashboard:** A simple local python dashboard using `http.server` to visually review and approve staged database changes.
+*   **Attachment Verification:** Extending the citation validator to check for file attachments in emails to verify document size and headers.
+*   **Optional CRM Connector Deployment:** Adding optional plugins to securely deploy changes directly to staging sandboxes of live CRMs when explicitly authorized.
