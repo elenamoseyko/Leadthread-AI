@@ -1,126 +1,215 @@
-from agents.state import SharedState, Email, ZoomMeeting, ProfessionalProfile, IdentityMapping, ActionItem, CRMDraft, StrategyRecommendation
+"""One account per run. Unresolved contacts and unreviewed changes stay pending."""
+
+import json
+from dataclasses import asdict
+
+from agents.state import (
+    Email,
+    IdentityMapping,
+    ProfessionalProfile,
+    SharedState,
+    ZoomMeeting,
+)
 from mcp_server import server
-from skills import lead_identification, identity_resolution, meeting_action_extraction, sales_strategy
-from typing import Dict, Any, List
+from skills.identity_resolution import resolve_identities
+from skills.lead_identification import address, identify_leads
+from skills.meeting_action_extraction import (
+    extract_meeting_actions,
+    extract_signals,
+    utc,
+)
+from skills.sales_strategy import reconcile_and_recommend
+
+
+def sources(state):
+    rows = [s for m in state.zoom_meetings for s in m.transcript]
+    ids = [r["id"] for r in rows] + [e.id for e in state.emails]
+    if not all(ids) or len(set(ids)) != len(ids):
+        raise ValueError("Each email and statement needs a unique source ID")
+    return {r["id"]: r for r in rows}, {e.id: e for e in state.emails}
+
+
+def check_evidence(state):
+    statements, messages = sources(state)
+    cited = [lead.source_message_id for lead in state.leads]
+    for action in state.action_items:
+        line = statements.get(action.evidence)
+        if not line or action.quote != line["text"] or action.speaker != line["speaker"]:
+            raise ValueError("Missing or mismatched commitment evidence")
+        if action.status == "COMPLETED" and not action.fulfillment:
+            raise ValueError("Completed action without evidence")
+        if action.fulfillment and action.fulfillment not in action.checked_messages:
+            raise ValueError("Delivery is outside the reviewed thread")
+        if any(ref not in messages for ref in action.checked_messages):
+            raise ValueError("Unknown message reference")
+        cited.extend([action.evidence, *action.checked_messages])
+    if any(ref not in messages for ref in cited[: len(state.leads)]):
+        raise ValueError("Missing lead evidence")
+    return list(dict.fromkeys(cited))
+
+
+def snapshot(state):
+    """Bind approval to the same input, analysis and batch that the reviewer saw."""
+    data = asdict(state)
+    for key in ("audit_trail", "review_snapshot", "hitl_approved_email"):
+        data.pop(key)
+    return json.dumps(data, sort_keys=True)
+
+
+def source_state():
+    return SharedState(
+        emails=[Email(**e) for e in server.read_emails()],
+        zoom_meetings=[ZoomMeeting(**m) for m in server.read_zoom_meetings()],
+        professional_profiles=[ProfessionalProfile(**p) for p in server.read_professional_profiles()],
+    )
+
+
+def thread(state, lead):
+    single = len(state.leads) == 1
+    state.leads = [lead]
+    state.emails = [e for e in state.emails if lead.email in (address(e.sender), address(e.recipient))]
+    state.zoom_meetings = [
+        m
+        for m in state.zoom_meetings
+        if (
+            m.lead_email.casefold() == lead.email
+            if m.lead_email
+            else single or lead.name in m.participants
+        )
+    ]
+    state.timeline = sorted(
+        [{"time": e.timestamp, "id": e.id, "event": e.subject} for e in state.emails]
+        + [{"time": m.meeting_date, "id": m.id, "event": m.summary} for m in state.zoom_meetings],
+        key=lambda row: utc(row["time"]),
+    )
+
 
 class WorkflowRunner:
-    def __init__(self):
-        pass
-
-    def run(self, state: SharedState) -> SharedState:
-        # Step 1: Ingest Data using MCP tools (if not already loaded in state)
-        if not state.emails:
-            state.emails = [Email(**e) for e in server.read_emails()]
-        if not state.zoom_meetings:
-            raw_meetings = server.read_zoom_meetings()
+    def run(self, state: SharedState, *, preview=False):
+        if state.phase in {"PREVIEW", "STAGED", "APPROVED", "REJECTED"}:
+            return state
+        if state.phase == "START" and not any(
+            (state.emails, state.zoom_meetings, state.professional_profiles)
+        ):
+            state = source_state()
+        if state.as_of:
+            state.emails = [e for e in state.emails if utc(e.timestamp) <= utc(state.as_of)]
             state.zoom_meetings = [
-                ZoomMeeting(
-                    id=m['id'],
-                    meeting_date=m['meeting_date'],
-                    transcript=m['transcript'],
-                    summary=m['summary'],
-                    participants=m.get('participants', [])
-                ) for m in raw_meetings
+                m for m in state.zoom_meetings if utc(m.meeting_date) <= utc(state.as_of)
             ]
-        if not state.professional_profiles:
-            state.professional_profiles = [ProfessionalProfile(**p) for p in server.read_professional_profiles()]
-
-        # Step 2: Lead Discovery
-        state.leads = lead_identification.identify_leads(state.emails)
-
-        # Step 3: Identity Resolution
-        mappings, uncertain = identity_resolution.resolve_identities(
+        sources(state)
+        state.leads = identify_leads(state.emails)
+        if not state.leads:
+            state.phase = "NO_LEAD"
+            return state
+        if len(state.leads) > 1 and not state.selected_email:
+            state.phase = "CHOOSE_LEAD"
+            return state
+        lead = (
+            next((l for l in state.leads if l.email == state.selected_email), None)
+            if state.selected_email
+            else state.leads[0]
+        )
+        if not lead:
+            raise ValueError("Choose an account from the current inbox")
+        thread(state, lead)
+        mappings, uncertain = resolve_identities(
             state.leads, state.zoom_meetings, state.professional_profiles
         )
-        state.identity_mappings = mappings
-        state.uncertain_mappings = uncertain
-
-        # Step 4: Check for Ambiguities (HITL Pause/Resume)
-        unresolved_ambiguities = []
-        for u in state.uncertain_mappings:
-            name = u['zoom_display_name']
-            if name in state.hitl_approved_identities:
-                # User resolved this ambiguity
-                chosen_profile_id = state.hitl_approved_identities[name]
-                profile = next((p for p in state.professional_profiles if p.id == chosen_profile_id), None)
-                if profile:
-                    state.identity_mappings.append(IdentityMapping(
-                        contact_id="con_david",
-                        name=profile.name,
-                        emails=[],
-                        zoom_display_names=[name],
-                        professional_profile_id=profile.id,
-                        is_verified=True,
-                        confidence=1.0
-                    ))
-            else:
-                unresolved_ambiguities.append(u)
-
-        if unresolved_ambiguities:
-            # Ambiguity exists, pause workflow
-            state.uncertain_mappings = unresolved_ambiguities
-            state.audit_trail.append({
-                "step": "identity_resolution",
-                "status": "PAUSED_HITL",
-                "message": "Workflow paused: David Chen identity mapping is ambiguous and requires human approval."
-            })
+        state.identity_mappings, state.uncertain_mappings = mappings, []
+        for conflict in uncertain:
+            alias = conflict["zoom_display_name"]
+            choice = state.hitl_approved_identities.get(alias)
+            if not choice:
+                state.uncertain_mappings.append(conflict)
+                continue
+            if choice not in conflict["candidate_profile_ids"]:
+                raise ValueError("Choose one of the displayed candidates")
+            profile = next(p for p in state.professional_profiles if p.id == choice)
+            mappings.append(IdentityMapping(profile.id, profile.name, [], [alias], choice, True, 1.0))
+            state.audit_trail.append({"step": "identity_review", "alias": alias, "profile_id": choice})
+        if state.uncertain_mappings:
+            state.phase = "IDENTITY"
+            state.audit_trail.append(
+                {
+                    "step": "identity_resolution",
+                    "status": "PAUSED_HITL",
+                    "message": "An ambiguous identity needs review.",
+                }
+            )
             return state
 
-        # Clear out uncertain mappings once they are all resolved
-        state.uncertain_mappings = []
-
-        # Step 5: Meeting Action Item Extraction
-        raw_actions = meeting_action_extraction.extract_meeting_actions(state.zoom_meetings)
-
-        # Step 6: Sales Strategy Reconciliation
-        reconciled_actions, crm_draft, strategy = sales_strategy.reconcile_and_recommend(
-            state.emails, raw_actions
+        state.signals = extract_signals(state.zoom_meetings)
+        raw = extract_meeting_actions(state.zoom_meetings)
+        contact, opp_id = None, None
+        if not preview:
+            contacts = server.get_crm_records("contacts", {"email": lead.email})
+            if len(contacts) == 1:
+                contact = contacts[0]
+                opportunities = server.get_crm_records(
+                    "opportunities", {"account_id": contact["account_id"]}
+                )
+                if len(opportunities) == 1 and opportunities[0]["stage"] == "Discovery":
+                    opp_id = opportunities[0]["id"]
+        state.action_items, draft, strategy = reconcile_and_recommend(
+            state.emails, raw, lead=lead, as_of=state.as_of, opportunity_id=opp_id
         )
-        state.action_items = reconciled_actions
-        state.crm_draft = crm_draft
-        state.strategy = strategy
-
-        # Step 7: Stage CRM Updates in database (No direct writes)
-        mcp_staged_updates = []
-        for opp_upd in crm_draft.opportunity_updates:
-            mcp_staged_updates.append({
-                "table_name": "opportunities",
-                "record_id": opp_upd["id"],
-                "update_payload": {k: v for k, v in opp_upd.items() if k != "id"}
-            })
-        for tsk_upd in crm_draft.task_creations:
-            mcp_staged_updates.append({
-                "table_name": "action_items",
-                "record_id": tsk_upd["id"],
-                "update_payload": {
-                    "description": tsk_upd["description"],
-                    "assigned_to": "seller",
-                    "due_date": tsk_upd["due_date"],
-                    "source": "zoom",
-                    "evidence": "stmt_004",
-                    "status": "PENDING",
-                    "contact_id": "con_001"
+        state.crm_draft, state.strategy = draft, strategy
+        refs = check_evidence(state)
+        state.phase = "PREVIEW"
+        event = {"step": "analysis", "status": "COMPLETED", "evidence_source_ids": refs}
+        if not preview:
+            updates = [
+                {
+                    "table_name": "opportunities",
+                    "record_id": p["id"],
+                    "update_payload": {k: v for k, v in p.items() if k != "id"},
                 }
-            })
-        
-        staged_ids = server.stage_crm_updates(mcp_staged_updates)
-
-        # Step 8: Save Email Draft locally using MCP
-        draft_payload = {
-            "recipient": strategy.draft_email["recipient"],
-            "subject": strategy.draft_email["subject"],
-            "body": strategy.draft_email["body"]
-        }
-        draft_path = server.save_email_draft(draft_payload)
-
-        # Step 9: Final Audit Trail with evidence IDs
-        state.audit_trail.append({
-            "step": "final_delivery",
-            "status": "COMPLETED",
-            "message": "Workflow run finished. Draft email saved and CRM updates staged.",
-            "evidence_source_ids": ["msg_001", "msg_005", "msg_006", "stmt_004", "stmt_005"],
-            "staged_update_ids": staged_ids,
-            "draft_email_path": draft_path
-        })
-        
+                for p in draft.opportunity_updates
+            ]
+            if contact:
+                for task in draft.task_creations:
+                    if server.get_crm_records("action_items", {"id": task["id"]}):
+                        event.setdefault("existing_tasks", []).append(task["id"])
+                        continue
+                    updates.append(
+                        {
+                            "table_name": "action_items",
+                            "record_id": task["id"],
+                            "update_payload": {
+                                **{k: v for k, v in task.items() if k != "id"},
+                                "assigned_to": "seller",
+                                "due_date": None,
+                                "contact_id": contact["id"],
+                                "status": "PENDING",
+                            },
+                        }
+                    )
+            elif draft.task_creations:
+                event["warning"] = "No matching local CRM contact. No changes staged."
+            if strategy.draft_email:
+                event["draft_email_path"] = server.save_email_draft(strategy.draft_email)
+            if updates:
+                state.proposed_updates = updates
+                state.staged_ids = server.stage_crm_updates(updates)
+                event["staged_update_ids"] = list(state.staged_ids)
+                state.phase = "STAGED"
+                state.review_snapshot = snapshot(state)
+        state.audit_trail.append(event)
         return state
+
+    def decide(self, state, approved):
+        if state.phase != "STAGED" or type(approved) is not bool:
+            raise ValueError("Expected an explicit decision on pending changes")
+        if state.review_snapshot != snapshot(state):
+            raise ValueError("Inputs or proposed changes have changed. Analyze again before review.")
+        if approved:
+            check_evidence(state)
+            server.commit_crm_updates(state.staged_ids, approved=True, expected=state.proposed_updates)
+        else:
+            server.reject_crm_updates(state.staged_ids, expected=state.proposed_updates)
+        state.hitl_approved_crm = approved
+        state.phase = "APPROVED" if approved else "REJECTED"
+        state.audit_trail.append(
+            {"step": "crm_review", "status": state.phase, "ids": list(state.staged_ids)}
+        )

@@ -1,73 +1,112 @@
-import sys
-import os
-from agents.state import SharedState
-from agents.workflow import WorkflowRunner
+"""LeadThread CLI. No message transport. Only explicit decisions change the local CRM."""
+
+import argparse
+import json
+from datetime import date
+from pathlib import Path
+
+from agents.workflow import WorkflowRunner, source_state
+from data.init_db import init_database
+from mcp_server import database, server
+
+
+def ask(prompt):
+    try:
+        return input(prompt).strip()
+    except EOFError:
+        return ""
+
+
+def choose(label, options):
+    print(label)
+    for index, (_, description) in enumerate(options, 1):
+        print(f"  {index}. {description}")
+    answer = ask("Select a number or press Enter to defer > ")
+    if answer.isdecimal() and 0 < int(answer) <= len(options):
+        return options[int(answer) - 1][0]
+    return None
+
 
 def main():
-    print("=========================================")
-    print("      LeadThread AI Workflow CLI Demo    ")
-    print("=========================================")
-    print()
-
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--preview", action="store_true", help="Read-only analysis without CRM or file writes"
+    )
+    parser.add_argument("--as-of", type=date.fromisoformat, help="Inclusive date in UTC, YYYY-MM-DD")
+    args = parser.parse_args()
+    if not args.preview:
+        init_database(database.get_db_path())
     runner = WorkflowRunner()
-    state = SharedState()
+    state = source_state()
+    if args.as_of:
+        state.as_of = f"{args.as_of}T23:59:59Z"
+    while True:
+        state = runner.run(state, preview=args.preview)
+        if state.phase == "NO_LEAD":
+            print("No matching inbound inquiry.")
+            return
+        if state.phase == "CHOOSE_LEAD":
+            state.selected_email = choose(
+                "Choose one account", [(l.email, l.company) for l in state.leads]
+            )
+            if not state.selected_email:
+                return
+        elif state.phase == "IDENTITY":
+            for issue in state.uncertain_mappings:
+                alias = issue["zoom_display_name"]
+                options = [
+                    (p.id, f"{p.name} · {p.title} · {p.company}")
+                    for p in state.professional_profiles
+                    if p.id in issue["candidate_profile_ids"]
+                ]
+                selection = choose(f"Confirm the identity of {alias}", options)
+                if not selection:
+                    print("Deferred. No CRM changes or draft created.")
+                    return
+                state.hitl_approved_identities[alias] = selection
+        else:
+            break
 
-    print("--- PHASE 1: Initial Workflow Run ---")
-    print("Loading synthetic data and CRM records...")
-    state = runner.run(state)
+    print("\n", state.leads[0].company, "·", state.leads[0].name)
+    for row in state.timeline:
+        print(f"{row['time']}  {row['event']}  [{row['id']}]")
+    for signal in state.signals:
+        print(f"{signal['speaker']} · {signal['quote']} [{signal['evidence']}]")
+    for a in state.action_items:
+        print(f"\n{a.status} · {a.description} · {a.speaker} · Due {a.due_date or 'unspecified'}")
+        print(f"  [{a.evidence}] {a.quote}")
+        print(f"  {a.reason} · Checked {', '.join(a.checked_messages) or 'no matching messages'}")
+        if a.fulfillment:
+            print(f"  Evidence [{a.fulfillment}]")
+    print("\n", state.strategy.next_best_action, state.strategy.rationale)
+    if args.preview:
+        return
+    print(state.audit_trail[-1].get("warning", ""))
+    if state.phase == "STAGED":
+        for uid in state.staged_ids:
+            row = server.get_crm_records("staged_updates", {"id": uid})[0]
+            print(row["table_name"], row["record_id"], row["update_payload"])
+        choice = ask("Type APPROVE or REJECT for the local CRM, or Enter to leave pending > ")
+        if choice in ("APPROVE", "REJECT"):
+            runner.decide(state, choice == "APPROVE")
+        print("Local CRM", state.phase)
+    draft = state.strategy.draft_email
+    if draft:
+        print("\nLocal draft only. No email will be sent.")
+        print(draft["recipient"], draft["subject"], draft["body"], sep="\n")
+        choice = ask("Type SAVE to approve a local copy, or Enter to keep the draft unapproved > ")
+        if choice == "SAVE":
+            path = Path(server.get_output_dir()) / "reviewed_email.txt"
+            path.write_text(
+                f"To: {draft['recipient']}\nSubject: {draft['subject']}\n\n{draft['body']}\n",
+                encoding="utf-8",
+            )
+            state.hitl_approved_email = True
+            print("Saved locally", path)
+        state.audit_trail.append({"step": "draft_review", "approved": state.hitl_approved_email})
+    with (Path(server.get_output_dir()) / "reviews.jsonl").open("a", encoding="utf-8") as output:
+        output.write(json.dumps(state.audit_trail) + "\n")
 
-    # Print discoveries
-    print(f"> Detected Lead: {state.leads[0].name} (Company: {state.leads[0].company}, Source: {state.leads[0].source_message_id})")
-    print(f"> Resolved Identity: {state.identity_mappings[0].name} matches {state.identity_mappings[0].professional_profile_id}")
-    
-    if state.uncertain_mappings:
-        u = state.uncertain_mappings[0]
-        print(f"> WARNING: Ambiguous Identity Detected!")
-        print(f"  Zoom display name: {u['zoom_display_name']}")
-        print(f"  Suspected names: {u['suspected_names']}")
-        print(f"  Candidate profile IDs: {u['candidate_profile_ids']}")
-        print("  [Workflow Paused: Requires Human-in-the-Loop approval]")
-        print()
 
-    print("--- PHASE 2: Simulating Human Approval ---")
-    print("Resolving David -> prof_davidchen_aether (Principal Security Architect)")
-    state.hitl_approved_identities["David"] = "prof_davidchen_aether"
-    
-    print("Resuming Workflow...")
-    state = runner.run(state)
-    print()
-
-    print("> Extracted Action Items:")
-    for item in state.action_items:
-        print(f"  - {item.description} (Assigned: {item.assigned_to}, Evidence: {item.evidence}, Status: {item.status})")
-    print()
-
-    print("> Sales Strategy Reconciliation:")
-    pricing_item = next((a for a in state.action_items if "pricing" in a.description.lower()), None)
-    sec_item = next((a for a in state.action_items if "security" in a.description.lower() and a.assigned_to == "seller"), None)
-    
-    if pricing_item:
-        print(f"  - Pricing Details: {pricing_item.status} (Fulfillment: msg_005)")
-    if sec_item:
-        print(f"  - Security Documentation: {sec_item.status} (Omitted in msg_005 and msg_006)")
-    print()
-
-    print(f"Next Best Action: {state.strategy.next_best_action}")
-    print(f"Rationale: {state.strategy.rationale}")
-    print()
-
-    final_event = state.audit_trail[-1]
-    print(f"> Staged CRM Updates: {final_event['staged_update_ids']} (Written to staged_updates table)")
-    print(f"> Draft Email Path: {final_event['draft_email_path']}")
-    print(f"> Audit Evidence IDs: {final_event['evidence_source_ids']}")
-    print()
-
-    print("=========================================")
-    print("  Demo Workflow Completed Successfully!  ")
-    print("=========================================")
-
-if __name__ == '__main__':
-    # Make sure we run from workspace root
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    sys.path.insert(0, base_dir)
+if __name__ == "__main__":
     main()

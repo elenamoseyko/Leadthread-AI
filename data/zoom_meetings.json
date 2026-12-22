@@ -3,7 +3,11 @@
     "id": "zoom_101",
     "meeting_date": "2026-06-26T15:00:00Z",
     "summary": "Initial technical and commercial alignment meeting with Aether Dynamics.",
-    "participants": ["James Mercer", "Aria Sterling", "David"],
+    "participants": [
+      "James Mercer",
+      "Aria Sterling",
+      "David"
+    ],
     "transcript": [
       {
         "id": "stmt_001",
@@ -35,6 +39,10 @@
         "timestamp": "00:15:30",
         "text": "Perfect. If we can get that security documentation and the pricing sheet, we will review them next week and let you know if we can proceed."
       }
-    ]
+    ],
+    "seller_names": [
+      "James Mercer"
+    ],
+    "lead_email": "aria.sterling@aetherdynamics.com"
   }
 ]

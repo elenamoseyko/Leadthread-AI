@@ -1,0 +1,333 @@
+[
+  {
+    "company": "Aether Dynamics",
+    "seller": "James Mercer",
+    "lead": "Aria Sterling",
+    "email": "aria.sterling@aetherdynamics.com",
+    "meeting": {
+      "id": "zoom_101",
+      "meeting_date": "2026-06-26T15:00:00Z",
+      "summary": "Initial technical and commercial alignment meeting with Aether Dynamics.",
+      "participants": [
+        "James Mercer",
+        "Aria Sterling",
+        "David"
+      ],
+      "transcript": [
+        {
+          "id": "stmt_001",
+          "speaker": "James Mercer",
+          "timestamp": "00:01:00",
+          "text": "Hi Aria, thanks for hopping on. I see we have David here as well."
+        },
+        {
+          "id": "stmt_002",
+          "speaker": "Aria Sterling",
+          "timestamp": "00:01:15",
+          "text": "Yes, David is joining to cover our security requirements."
+        },
+        {
+          "id": "stmt_003",
+          "speaker": "David",
+          "timestamp": "00:01:45",
+          "text": "Hi James. We are migrating our core infrastructure to the cloud, and security is our top priority. We need to see your SOC2 Type II compliance reports and security questionnaire before moving forward."
+        },
+        {
+          "id": "stmt_004",
+          "speaker": "James Mercer",
+          "timestamp": "00:02:10",
+          "text": "Absolutely, David. I will send over our full security documentation pack by the end of today. I'll also send our enterprise pricing details."
+        },
+        {
+          "id": "stmt_005",
+          "speaker": "Aria Sterling",
+          "timestamp": "00:15:30",
+          "text": "Perfect. If we can get that security documentation and the pricing sheet, we will review them next week and let you know if we can proceed."
+        }
+      ],
+      "seller_names": [
+        "James Mercer"
+      ],
+      "lead_email": "aria.sterling@aetherdynamics.com"
+    },
+    "profiles": [
+      {
+        "id": "prof_ariasterling",
+        "name": "Aria Sterling",
+        "company": "Aether Dynamics",
+        "title": "Director of Cloud Operations",
+        "experience": [
+          "Director of Cloud Operations @ Aether Dynamics (3 years)",
+          "Senior Infrastructure Lead @ Zenith Systems (4 years)"
+        ]
+      },
+      {
+        "id": "prof_davidchen_aether",
+        "name": "David Chen",
+        "company": "Aether Dynamics",
+        "title": "Principal Security Architect",
+        "experience": [
+          "Principal Security Architect @ Aether Dynamics (2 years)",
+          "Security Analyst @ SecureRoute (5 years)"
+        ]
+      },
+      {
+        "id": "prof_davidchen_aether_spec",
+        "name": "David Chen",
+        "company": "Aether Dynamics",
+        "title": "Senior Cloud Security Specialist",
+        "experience": [
+          "Senior Cloud Security Specialist @ Aether Dynamics (1 year)",
+          "Information Security Engineer @ Titan Tech (3 years)"
+        ]
+      }
+    ],
+    "messages": [
+      {
+        "id": "msg_001",
+        "sender": "aria.sterling@aetherdynamics.com",
+        "recipient": "sales@leadthread.ai",
+        "subject": "Inquiry: Enterprise Solutions for Aether Dynamics",
+        "body": "Hello LeadThread Team, I am the Director of Cloud Operations at Aether Dynamics. We are evaluating platforms for our automation workflows and would love to set up a Zoom call to discuss your enterprise capabilities. Can you share details on pricing and compliance? Best, Aria",
+        "timestamp": "2026-06-25T10:00:00Z"
+      },
+      {
+        "id": "msg_002",
+        "sender": "james.mercer@leadthread.ai",
+        "recipient": "aria.sterling@aetherdynamics.com",
+        "subject": "Re: Inquiry: Enterprise Solutions for Aether Dynamics",
+        "body": "Hi Aria, thank you for reaching out. We would love to discuss this with you. Let's schedule a Zoom call for tomorrow, June 26th, at 11 AM Eastern Time. Looking forward to it! Best, James",
+        "timestamp": "2026-06-25T11:30:00Z"
+      },
+      {
+        "id": "msg_005",
+        "sender": "james.mercer@leadthread.ai",
+        "recipient": "aria.sterling@aetherdynamics.com",
+        "subject": "LeadThread Enterprise Pricing Sheet - Aether Dynamics",
+        "body": "Hi Aria, great speaking with you and David today. As promised, I have attached our standard Enterprise pricing document detailing tier options. Please let me know if you have any questions. Best, James",
+        "timestamp": "2026-06-26T18:00:00Z",
+        "attachments": [
+          "enterprise-pricing.pdf"
+        ]
+      },
+      {
+        "id": "msg_006",
+        "sender": "james.mercer@leadthread.ai",
+        "recipient": "aria.sterling@aetherdynamics.com",
+        "subject": "Following up: LeadThread Enterprise Pricing - Aether Dynamics",
+        "body": "Hi Aria, I wanted to follow up and see if you and David had a chance to review the Enterprise pricing sheet I sent over last week. Let me know if you would like to schedule some time to discuss your feedback or next steps. Best, James",
+        "timestamp": "2026-06-29T18:00:00Z"
+      }
+    ],
+    "asOf": "2026-06-29T19:00:00Z"
+  },
+  {
+    "company": "Beacon Systems",
+    "lead": "Mina Brooks",
+    "email": "mina.brooks@beacon.example",
+    "seller": "Sam Rivera",
+    "meeting": {
+      "id": "intro-call",
+      "lead_email": "mina.brooks@beacon.example",
+      "seller_names": [
+        "Sam Rivera"
+      ],
+      "summary": "Implementation planning",
+      "meeting_date": "2026-07-06T12:00:00Z",
+      "participants": [
+        "Sam Rivera",
+        "Mina Brooks"
+      ],
+      "transcript": [
+        {
+          "id": "line-1",
+          "speaker": "Mina Brooks",
+          "text": "Our team needs a practical timeline for the pilot."
+        },
+        {
+          "id": "line-2",
+          "speaker": "Sam Rivera",
+          "text": "We'll share the implementation timeline and the proposal by tomorrow."
+        },
+        {
+          "id": "line-3",
+          "speaker": "Mina Brooks",
+          "text": "I'll sign the contract next week."
+        }
+      ]
+    },
+    "messages": [
+      {
+        "id": "inquiry",
+        "sender": "mina.brooks@beacon.example",
+        "recipient": "sales@leadthread.ai",
+        "subject": "Pricing inquiry for Beacon Systems",
+        "body": "I'm Mina Brooks at Beacon Systems. Could you share information on pricing and a demo?",
+        "timestamp": "2026-07-06T09:00:00Z"
+      },
+      {
+        "id": "outbound-1",
+        "sender": "sam.rivera@leadthread.ai",
+        "recipient": "mina.brooks@beacon.example",
+        "subject": "Your pilot timeline",
+        "body": "Hi Mina, I have attached the implementation timeline.",
+        "timestamp": "2026-07-07T17:00:00Z",
+        "attachments": [
+          "timeline.pdf"
+        ]
+      },
+      {
+        "id": "outbound-2",
+        "sender": "sam.rivera@leadthread.ai",
+        "recipient": "mina.brooks@beacon.example",
+        "subject": "Proposal",
+        "body": "I have attached our proposal. Let me know what you think.",
+        "timestamp": "2026-07-08T17:00:00Z",
+        "attachments": []
+      }
+    ],
+    "asOf": "2026-07-10T20:00:00Z",
+    "profiles": [
+      {
+        "id": "lead",
+        "name": "Mina Brooks",
+        "company": "Beacon Systems",
+        "title": "Head of operations",
+        "experience": []
+      }
+    ]
+  },
+  {
+    "company": "Juniper Works",
+    "lead": "Ravi Patel",
+    "email": "ravi.patel@juniper.example",
+    "seller": "Elena Park",
+    "meeting": {
+      "id": "intro-call",
+      "lead_email": "ravi.patel@juniper.example",
+      "seller_names": [
+        "Elena Park"
+      ],
+      "summary": "Pilot kickoff",
+      "meeting_date": "2026-08-03T12:00:00Z",
+      "participants": [
+        "Elena Park",
+        "Ravi Patel"
+      ],
+      "transcript": [
+        {
+          "id": "line-1",
+          "speaker": "Ravi Patel",
+          "text": "Can you share the slides with us?"
+        },
+        {
+          "id": "line-2",
+          "speaker": "Elena Park",
+          "text": "I'll email the slides by Tuesday. We will send the meeting recording tomorrow."
+        },
+        {
+          "id": "line-3",
+          "speaker": "Ravi Patel",
+          "text": "Thanks. That covers everything."
+        }
+      ]
+    },
+    "messages": [
+      {
+        "id": "inquiry",
+        "sender": "ravi.patel@juniper.example",
+        "recipient": "sales@leadthread.ai",
+        "subject": "Pricing inquiry for Juniper Works",
+        "body": "I'm Ravi Patel at Juniper Works. Could you share information on pricing and a demo?",
+        "timestamp": "2026-08-03T09:00:00Z"
+      },
+      {
+        "id": "outbound-1",
+        "sender": "elena.park@leadthread.ai",
+        "recipient": "ravi.patel@juniper.example",
+        "subject": "Pilot slides and recording",
+        "body": "Here are the slides and the recording from our call.",
+        "timestamp": "2026-08-04T17:00:00Z",
+        "attachments": [
+          "slides.pdf",
+          "recording.mp4"
+        ]
+      }
+    ],
+    "asOf": "2026-08-06T20:00:00Z",
+    "profiles": [
+      {
+        "id": "lead",
+        "name": "Ravi Patel",
+        "company": "Juniper Works",
+        "title": "Head of operations",
+        "experience": []
+      }
+    ]
+  },
+  {
+    "company": "Westmere Labs",
+    "lead": "Leah Stone",
+    "email": "leah.stone@westmere.example",
+    "seller": "Noah Lee",
+    "meeting": {
+      "id": "intro-call",
+      "lead_email": "leah.stone@westmere.example",
+      "seller_names": [
+        "Noah Lee"
+      ],
+      "summary": "Procurement review",
+      "meeting_date": "2026-09-14T12:00:00Z",
+      "participants": [
+        "Noah Lee",
+        "Leah Stone"
+      ],
+      "transcript": [
+        {
+          "id": "line-1",
+          "speaker": "Leah Stone",
+          "text": "We need a signed NDA before moving ahead."
+        },
+        {
+          "id": "line-2",
+          "speaker": "Noah Lee",
+          "text": "I'll send the NDA today and prepare the integration checklist by Wednesday."
+        },
+        {
+          "id": "line-3",
+          "speaker": "Leah Stone",
+          "text": "We will review the proposal next week."
+        }
+      ]
+    },
+    "messages": [
+      {
+        "id": "inquiry",
+        "sender": "leah.stone@westmere.example",
+        "recipient": "sales@leadthread.ai",
+        "subject": "Pricing inquiry for Westmere Labs",
+        "body": "I'm Leah Stone at Westmere Labs. Could you share information on pricing and a demo?",
+        "timestamp": "2026-09-14T09:00:00Z"
+      },
+      {
+        "id": "outbound-1",
+        "sender": "noah.lee@leadthread.ai",
+        "recipient": "leah.stone@westmere.example",
+        "subject": "Progress update",
+        "body": "I haven't sent the NDA yet. I'll follow up shortly.",
+        "timestamp": "2026-09-16T17:00:00Z",
+        "attachments": []
+      }
+    ],
+    "asOf": "2026-09-18T20:00:00Z",
+    "profiles": [
+      {
+        "id": "lead",
+        "name": "Leah Stone",
+        "company": "Westmere Labs",
+        "title": "Head of operations",
+        "experience": []
+      }
+    ]
+  }
+]

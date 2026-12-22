@@ -9,5 +9,7 @@ venv/
 # Generated output
 output/
 
-# Optional: ignore local database if reviewers should regenerate it
-# data/leadthread.db
+.ruff_cache/
+node_modules/
+*.db
+*.db-*

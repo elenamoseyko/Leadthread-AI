@@ -1,0 +1,42 @@
+[
+  {
+    "company":"Beacon Systems","lead":"Mina Brooks","email":"mina.brooks@beacon.example",
+    "seller":"Sam Rivera","date":"2026-07-06","asOf":"2026-07-10",
+    "summary":"Implementation planning",
+    "lines":[
+      [1,"Our team needs a practical timeline for the pilot."],
+      [0,"We'll share the implementation timeline and the proposal by tomorrow."],
+      [1,"I'll sign the contract next week."]
+    ],
+    "outbound":[
+      ["2026-07-07","Your pilot timeline","Hi Mina, I have attached the implementation timeline.",["timeline.pdf"]],
+      ["2026-07-08","Proposal","I have attached our proposal. Let me know what you think.",[]]
+    ]
+  },
+  {
+    "company":"Juniper Works","lead":"Ravi Patel","email":"ravi.patel@juniper.example",
+    "seller":"Elena Park","date":"2026-08-03","asOf":"2026-08-06",
+    "summary":"Pilot kickoff",
+    "lines":[
+      [1,"Can you share the slides with us?"],
+      [0,"I'll email the slides by Tuesday. We will send the meeting recording tomorrow."],
+      [1,"Thanks. That covers everything."]
+    ],
+    "outbound":[
+      ["2026-08-04","Pilot slides and recording","Here are the slides and the recording from our call.",["slides.pdf","recording.mp4"]]
+    ]
+  },
+  {
+    "company":"Westmere Labs","lead":"Leah Stone","email":"leah.stone@westmere.example",
+    "seller":"Noah Lee","date":"2026-09-14","asOf":"2026-09-18",
+    "summary":"Procurement review",
+    "lines":[
+      [1,"We need a signed NDA before moving ahead."],
+      [0,"I'll send the NDA today and prepare the integration checklist by Wednesday."],
+      [1,"We will review the proposal next week."]
+    ],
+    "outbound":[
+      ["2026-09-16","Progress update","I haven't sent the NDA yet. I'll follow up shortly.",[]]
+    ]
+  }
+]

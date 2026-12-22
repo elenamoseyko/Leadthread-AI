@@ -37,7 +37,10 @@
     "recipient": "aria.sterling@aetherdynamics.com",
     "subject": "LeadThread Enterprise Pricing Sheet - Aether Dynamics",
     "body": "Hi Aria, great speaking with you and David today. As promised, I have attached our standard Enterprise pricing document detailing tier options. Please let me know if you have any questions. Best, James",
-    "timestamp": "2026-06-26T18:00:00Z"
+    "timestamp": "2026-06-26T18:00:00Z",
+    "attachments": [
+      "enterprise-pricing.pdf"
+    ]
   },
   {
     "id": "msg_006",

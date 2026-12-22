@@ -1,0 +1,100 @@
+{
+  "commit": "\\b(?:i|we)(?:'ll|\\s+(?:will|shall|can commit to|promise to|commit to|am going to|are going to)|'m going to|'re going to)\\s+(?:(?:also|personally|definitely|then|both)\\s+)*",
+  "verbs": "send|share|email|forward|deliver|provide|circulate|upload|submit|attach|prepare|draft|create|write|revise|update|review|evaluate|check|confirm|sign|approve|return|arrange|schedule|book|organize|set up|coordinate|complete|publish|finalize|call|invite|introduce|present|follow up|get back|investigate|validate|connect|issue",
+  "transfer": [
+    "send",
+    "share",
+    "email",
+    "forward",
+    "deliver",
+    "provide",
+    "circulate",
+    "upload",
+    "submit",
+    "attach",
+    "return"
+  ],
+  "delivery": "\\b(?:attached|sent|enclosed|shared|emailed|forwarded|uploaded|delivered|submitted|provided|here(?:'s| is| are)|please find|sending|sharing)\\b",
+  "negative": "\\b(?:no|never|not|missing|without|forgot|missed|pending|unable|waiting|cannot|can't|haven't|hasn't|didn't|wasn't|won't|yet to|will|would|could|should|might|can|may|please send|intend to|plan to|going to|if you|did you|you sent|have you|have i|have we|(?:i|we)'ll|(?:i|we) haven't|still need)\\b",
+  "time": "\\b(?:(?:by|before|on|within|in)\\s+)?(?:the end of (?:the )?|end of |eod )?(today|tonight|tomorrow|eod|next week|(?:next |this )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\\d{4}-\\d{2}-\\d{2}|\\d{1,2} days?)\\b",
+  "topics": {
+    "pricing": [
+      "enterprise pricing details",
+      "pricing|price (?:list|sheet|quote)|quote|quotation|rate card|fee schedule"
+    ],
+    "security": [
+      "security documentation pack",
+      "security (?:documentation|documents?|docs?|pack|materials|bundle)|compliance (?:documents?|pack)"
+    ],
+    "soc2": [
+      "SOC 2 report",
+      "soc[ -]?2(?: type (?:ii|2))?(?: reports?)?"
+    ],
+    "questionnaire": [
+      "security questionnaire",
+      "(?:security|vendor) questionnaire"
+    ],
+    "contract": [
+      "contract",
+      "contracts?|agreement|msa"
+    ],
+    "proposal": [
+      "proposal",
+      "proposals?|statement of work|sow"
+    ],
+    "roadmap": [
+      "roadmap",
+      "roadmaps?"
+    ],
+    "timeline": [
+      "implementation timeline",
+      "timelines?|implementation (?:plan|schedule)|project plan"
+    ],
+    "deck": [
+      "presentation deck",
+      "decks?|slides?|presentations?"
+    ],
+    "recording": [
+      "meeting recording",
+      "recordings?|replay"
+    ],
+    "references": [
+      "customer references",
+      "references?|case stud(?:y|ies)"
+    ],
+    "nda": [
+      "NDA",
+      "nda|non.disclosure agreement"
+    ],
+    "dpa": [
+      "data processing agreement",
+      "dpa|data processing agreement"
+    ],
+    "demo": [
+      "product demo",
+      "demos?|walkthrough"
+    ],
+    "invoice": [
+      "invoice",
+      "invoices?"
+    ],
+    "sandbox": [
+      "sandbox access",
+      "sandbox(?: access)?|trial access"
+    ]
+  },
+  "done": {
+    "review": "reviewed|evaluated",
+    "sign": "signed|executed",
+    "approve": "approved",
+    "schedule": "booked|scheduled|set up|confirmed",
+    "book": "booked|scheduled|confirmed",
+    "arrange": "arranged|scheduled|booked",
+    "confirm": "confirmed",
+    "complete": "completed",
+    "prepare": "prepared|finished",
+    "update": "updated",
+    "draft": "drafted"
+  },
+  "quoted": "^\\s*(?:>|on .+ wrote:|[- ]*original message[- ]*)"
+}

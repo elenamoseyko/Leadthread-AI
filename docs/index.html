@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"
+    />
+    <title>LeadThread AI · Commitment review</title>
+    <meta
+      name="description"
+      content="Audit sales commitments against follow-up emails, resolve ambiguous identities and review proposed CRM updates. An interactive case study by Elena Moseyko."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <div class="brand">
+          <svg aria-hidden="true" class="logo" viewBox="0 0 38 38">
+            <rect width="38" height="38" rx="11" fill="currentColor" />
+            <path
+              d="M10 10v11a7 7 0 0 0 7 7h10M18 10v8a2 2 0 0 0 2 2h8M25 10h3v3"
+              stroke="white"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+          </svg>
+          <span>LeadThread <b>AI</b></span>
+        </div>
+        <div class="navtools">
+          <button id="guide" class="plain" data-icon="info">How it works</button>
+          <button id="audit" class="plain" data-icon="history">Activity log</button>
+          <a
+            href="https://github.com/elenamoseyko/Leadthread-AI"
+            class="plain github"
+            target="_blank"
+            rel="noopener"
+            data-icon="code"
+            >GitHub</a
+          >
+        </div>
+      </nav>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <div class="context">
+            <span class="led"></span>Interactive demo <span class="divide">/</span> Synthetic data
+          </div>
+          <h1>Commitment review</h1>
+        </div>
+        <div class="controls">
+          <label class="account"
+            ><span id="badge"></span
+            ><select id="case" disabled aria-label="Choose a demo account">
+              <option>Loading scenarios…</option></select
+            ><span data-icon="down"></span
+          ></label>
+          <button id="inputs" class="secondary" data-icon="edit" disabled>Edit inputs</button>
+          <button
+            id="reset"
+            title="Reset this scenario"
+            aria-label="Reset this scenario"
+            class="secondary icononly"
+            data-icon="rotate"
+            disabled
+          ></button>
+        </div>
+      </div>
+      <noscript>Enable JavaScript or try the offline Python version linked on GitHub.</noscript>
+      <div id="metrics" aria-label="Filter commitments by status"></div>
+      <div id="checkpoint" hidden></div>
+      <div class="panels">
+        <section class="panel queue">
+          <div class="paneltitle">
+            <div>
+              <h2>Call commitments</h2>
+              <p id="call"></p>
+            </div>
+            <button id="timeline" class="plain accent" data-icon="timeline" disabled>Timeline</button>
+          </div>
+          <div id="list"></div>
+          <div id="queuefoot"></div>
+        </section>
+        <section class="panel detail" aria-label="Review details">
+          <div class="tabs">
+            <button data-tab="evidence" data-icon="file" aria-pressed="true">Evidence</button>
+            <button data-tab="crm" data-icon="database" aria-pressed="false">CRM changes</button>
+            <button data-tab="draft" data-icon="mail" aria-pressed="false">Follow-up</button>
+          </div>
+          <div id="detail" tabindex="-1"></div>
+        </section>
+      </div>
+      <div id="status" role="status"></div>
+    </main>
+    <footer class="wrap">
+      <span data-icon="shield">Local simulation. No email is sent and no live CRM is connected.</span>
+      <a href="https://github.com/elenamoseyko" target="_blank" rel="noopener">Built by Elena Moseyko</a>
+    </footer>
+    <dialog id="modal" aria-labelledby="dialogTitle">
+      <div class="paneltitle modalhead">
+        <h2 id="dialogTitle"></h2>
+        <button class="icononly plain" aria-label="Close dialog" id="close" data-icon="close"></button>
+      </div>
+      <div id="modalbody"></div>
+      <div id="modalactions"></div>
+    </dialog>
+  </body>
+</html>

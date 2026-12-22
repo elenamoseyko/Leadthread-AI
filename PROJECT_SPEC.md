@@ -1,4 +1,6 @@
-# LeadThread AI
+# LeadThread AI original project brief
+
+> This is the original course scope. See the [current implementation](ARCHITECTURE.md) and [interactive demo](https://elenamoseyko.github.io/Leadthread-AI/) for the working prototype.
 
 ## Goal
 
@@ -26,7 +28,7 @@ A lead asks for pricing and security documentation during a Zoom meeting. Pricin
 ## Required Features
 
 * Identify leads from emails
-* Match identities across email, Zoom, and Linkedin profiles
+* Match identities across email, Zoom, and LinkedIn profiles
 * Extract needs, objections, commitments, and action items
 * Create a chronological relationship timeline
 * Create or update a CRM draft

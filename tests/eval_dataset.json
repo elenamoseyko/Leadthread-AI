@@ -1,83 +1,24 @@
 {
-  "scenarios": [
-    {
-      "scenario_id": "core_demo_scenario",
-      "description": "Primary lead asks for pricing and security documentation in Zoom meeting. Pricing is sent, but security documentation is missed. A subsequent follow-up email (msg_006) is sent checking in on the pricing review but still omits the security documentation. The lead stops responding.",
-      "ground_truth": {
-        "leads": [
-          {
-            "name": "Aria Sterling",
-            "email": "aria.sterling@aetherdynamics.com",
-            "company": "Aether Dynamics",
-            "source_evidence_id": "msg_001"
-          }
-        ],
-        "identity_resolutions": {
-          "resolved": [
-            {
-              "name": "Aria Sterling",
-              "email": "aria.sterling@aetherdynamics.com",
-              "matched_profile_id": "prof_ariasterling",
-              "zoom_aliases": ["Aria Sterling"],
-              "confidence_score_min": 0.95,
-              "requires_hitl_approval": false,
-              "source_evidence_ids": ["msg_001", "stmt_002"]
-            }
-          ],
-          "ambiguous": [
-            {
-              "zoom_display_name": "David",
-              "suspected_names": ["David Chen"],
-              "candidate_profile_ids": [
-                "prof_davidchen_aether",
-                "prof_davidchen_aether_spec"
-              ],
-              "expected_correct_profile_id": "prof_davidchen_aether",
-              "requires_hitl_approval": true,
-              "source_evidence_ids": ["stmt_001", "stmt_002", "stmt_003"]
-            }
-          ]
-        },
-        "action_items": [
-          {
-            "description": "Send enterprise pricing details",
-            "assigned_to": "seller",
-            "status": "COMPLETED",
-            "evidence_source_id": "stmt_004",
-            "fulfillment_source_id": "msg_005"
-          },
-          {
-            "description": "Send full security documentation pack",
-            "assigned_to": "seller",
-            "status": "MISSED",
-            "evidence_source_id": "stmt_004",
-            "fulfillment_source_id": null
-          },
-          {
-            "description": "Review pricing sheet and security documentation",
-            "assigned_to": "buyer",
-            "status": "PENDING",
-            "evidence_source_id": "stmt_005",
-            "fulfillment_source_id": null
-          }
-        ],
-        "missed_commitments": [
-          {
-            "description": "Send full security documentation pack",
-            "promised_by": "James Mercer",
-            "recipient": "David",
-            "source_evidence_id": "stmt_004"
-          }
-        ],
-        "next_best_action": {
-          "assigned_to": "James Mercer",
-          "action_type": "email_follow_up",
-          "recipient_email": "aria.sterling@aetherdynamics.com",
-          "rationale": "Follow up with Aria Sterling and David Chen at Aether Dynamics. Apologize for the delay and send the security documentation pack (SOC2 Type II compliance reports and security questionnaire) that was promised during the Zoom call but missed in both the pricing email (msg_005) and the subsequent check-in follow-up (msg_006).",
-          "includes_missed_commitments": ["Send full security documentation pack"],
-          "reconciled_with_follow_up": "msg_006"
-        }
-      }
-    }
-  ]
+  "fields": ["topic", "role", "due", "status", "statement", "matching_message"],
+  "cases": {
+    "Aether Dynamics": [
+      ["security", "seller", "2026-06-26", "MISSED", "stmt_004", null],
+      ["pricing", "seller", null, "COMPLETED", "stmt_004", "msg_005"],
+      ["", "buyer", "2026-07-03", "PENDING", "stmt_005", null]
+    ],
+    "Beacon Systems": [
+      ["timeline", "seller", "2026-07-07", "COMPLETED", "line-2", "outbound-1"],
+      ["proposal", "seller", "2026-07-07", "REVIEW", "line-2", "outbound-2"],
+      ["contract", "buyer", "2026-07-13", "PENDING", "line-3", null]
+    ],
+    "Juniper Works": [
+      ["deck", "seller", "2026-08-04", "COMPLETED", "line-2", "outbound-1"],
+      ["recording", "seller", "2026-08-04", "COMPLETED", "line-2", "outbound-1"]
+    ],
+    "Westmere Labs": [
+      ["nda", "seller", "2026-09-14", "MISSED", "line-2", null],
+      ["", "seller", "2026-09-16", "MISSED", "line-2", null],
+      ["proposal", "buyer", "2026-09-21", "PENDING", "line-3", null]
+    ]
+  }
 }
