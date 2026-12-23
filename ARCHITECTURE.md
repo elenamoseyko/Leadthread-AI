@@ -39,6 +39,14 @@ flowchart TD
 
 The runtimes share [English patterns and topic aliases](docs/grammar.json). Their implementations are separate. [Python tests](tests/test_commitments.py) and [JavaScript tests](tests/browser.mjs) check the same [expected results](tests/eval_dataset.json). Interface differences are intentional. The browser works without a backend, while Python demonstrates local persistence.
 
+## Comparing extraction and cost
+
+[Call review](https://elenamoseyko.github.io/Leadthread-AI/) uses the rules on the current editable account. The parser normalizes delivery and review phrases for matching, while each action retains the unmodified source quote. The timeline marks lines that produced no action. A reviewer can use it to catch omissions.
+
+[Rules vs. LLM](https://elenamoseyko.github.io/Leadthread-AI/#compare) reads a separate synthetic corpus. It verifies the input fingerprint, replays the original rules and local Qwen predictions, and runs the updated parser per turn. The [offline runner](tools/compare.py) imports the model library only for an explicit local run. Model output has no path to identity resolution, email or CRM writes. The [evaluation protocol](EVALUATION.md) lists errors and scope limits.
+
+[ROI calculator](https://elenamoseyko.github.io/Leadthread-AI/#roi) reads numeric assumptions only. [Shared calculations](docs/analysis.js) price two alternatives against the same manual baseline. Rates stay independent of the benchmark. No measured conversion from an extraction error to a lost deal exists here.
+
 ## Evidence rules
 
 1. Read the speaker, statement text and meeting date. Match explicit commitments such as “I'll send the NDA today.” Requests and negative statements alone do not create tasks. The source ID is a citation.
@@ -65,7 +73,7 @@ The Open filter groups Pending and Verify file. The demo proposes moving a Disco
 
 ## Limits and maintenance
 
-The text rules cover a limited English vocabulary. They can miss implied commitments, resolve pronouns incorrectly or misread complex quoted correspondence. The tool cannot inspect the contents of files, verify a real identity or monitor other channels. A confirmed choice in the demo is a simulated reviewer decision. The system has no authenticated users, production connectors, model runtime or email transport.
+The text rules cover a limited English vocabulary. They can miss implied commitments, resolve pronouns incorrectly or misread complex quoted correspondence. The tool cannot inspect the contents of files, verify a real identity or monitor other channels. A confirmed choice in the demo is a simulated reviewer decision. The system has no authenticated users, production connectors or email transport. The public browser demo uses no model runtime.
 
 After editing the synthetic inputs in `data/`, run `python tools/build_cases.py` and review the regenerated `docs/cases.json`. The builder reads only the specified JSON fixtures. GitHub Pages publishes `docs/`. Keep all examples fictional. Review the expected outcomes separately before running both test suites.
 

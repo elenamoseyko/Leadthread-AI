@@ -11,10 +11,12 @@
     <title>LeadThread AI · Commitment review</title>
     <meta
       name="description"
-      content="Audit sales commitments against follow-up emails, resolve ambiguous identities and review proposed CRM updates. An interactive case study by Elena Moseyko."
+      content="Audit sales commitments against follow-up emails, resolve ambiguous identities and review proposed CRM updates. Compare rules with a local LLM and model the return on human review."
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="lab.css" />
     <script type="module" src="app.js"></script>
+    <script type="module" src="lab.js"></script>
   </head>
   <body>
     <header>
@@ -46,61 +48,160 @@
           >
         </div>
       </nav>
+      <div class="wrap modes" role="navigation" aria-label="LeadThread tools">
+        <a href="#review" aria-current="page">Call review</a>
+        <a href="#compare">Rules vs. LLM</a>
+        <a href="#roi">ROI calculator</a>
+      </div>
     </header>
     <main class="wrap">
-      <div class="heading">
-        <div>
-          <div class="context">
-            <span class="led"></span>Interactive demo <span class="divide">/</span> Synthetic data
-          </div>
-          <h1>Commitment review</h1>
-        </div>
-        <div class="controls">
-          <label class="account"
-            ><span id="badge"></span
-            ><select id="case" disabled aria-label="Choose a demo account">
-              <option>Loading scenarios…</option></select
-            ><span data-icon="down"></span
-          ></label>
-          <button id="inputs" class="secondary" data-icon="edit" disabled>Edit inputs</button>
-          <button
-            id="reset"
-            title="Reset this scenario"
-            aria-label="Reset this scenario"
-            class="secondary icononly"
-            data-icon="rotate"
-            disabled
-          ></button>
-        </div>
-      </div>
-      <noscript>Enable JavaScript or try the offline Python version linked on GitHub.</noscript>
-      <div id="metrics" aria-label="Filter commitments by status"></div>
-      <div id="checkpoint" hidden></div>
-      <div class="panels">
-        <section class="panel queue">
-          <div class="paneltitle">
-            <div>
-              <h2>Call commitments</h2>
-              <p id="call"></p>
+      <div id="review">
+        <div class="heading">
+          <div>
+            <div class="context">
+              <span class="led"></span>Interactive demo <span class="divide">/</span> Synthetic data
             </div>
-            <button id="timeline" class="plain accent" data-icon="timeline" disabled>Timeline</button>
+            <h1>Commitment review</h1>
           </div>
-          <div id="list"></div>
-          <div id="queuefoot"></div>
-        </section>
-        <section class="panel detail" aria-label="Review details">
-          <div class="tabs">
-            <button data-tab="evidence" data-icon="file" aria-pressed="true">Evidence</button>
-            <button data-tab="crm" data-icon="database" aria-pressed="false">CRM changes</button>
-            <button data-tab="draft" data-icon="mail" aria-pressed="false">Follow-up</button>
+          <div class="controls">
+            <label class="account"
+              ><span id="badge"></span
+              ><select id="case" disabled aria-label="Choose a demo account">
+                <option>Loading scenarios…</option></select
+              ><span data-icon="down"></span
+            ></label>
+            <button id="inputs" class="secondary" data-icon="edit" disabled>Edit inputs</button>
+            <button
+              id="reset"
+              title="Reset this scenario"
+              aria-label="Reset this scenario"
+              class="secondary icononly"
+              data-icon="rotate"
+              disabled
+            ></button>
           </div>
-          <div id="detail" tabindex="-1"></div>
+        </div>
+        <noscript>Enable JavaScript or try the offline Python version linked on GitHub.</noscript>
+        <div id="metrics" aria-label="Filter commitments by status"></div>
+        <div id="checkpoint" hidden></div>
+        <div class="panels">
+          <section class="panel queue">
+            <div class="paneltitle">
+              <div>
+                <h2>Call commitments</h2>
+                <p id="call"></p>
+              </div>
+              <button id="timeline" class="plain accent" data-icon="timeline" disabled>Timeline</button>
+            </div>
+            <div id="list"></div>
+            <div id="queuefoot"></div>
+          </section>
+          <section class="panel detail" aria-label="Review details">
+            <div class="tabs">
+              <button data-tab="evidence" data-icon="file" aria-pressed="true">Evidence</button>
+              <button data-tab="crm" data-icon="database" aria-pressed="false">CRM changes</button>
+              <button data-tab="draft" data-icon="mail" aria-pressed="false">Follow-up</button>
+            </div>
+            <div id="detail" tabindex="-1"></div>
+          </section>
+        </div>
+        <div id="status" role="status"></div>
+      </div>
+      <div id="compare" hidden>
+        <div class="heading">
+          <div>
+            <div class="context">
+              <span class="led"></span>Synthetic calls <span class="divide">/</span> Recorded LLM run
+            </div>
+            <h1>Rules vs. LLM</h1>
+          </div>
+          <button type="button" class="secondary" id="export-eval" disabled>Download results CSV</button>
+        </div>
+        <div class="panel inset">
+          <div class="rowline">
+            <div>
+              <h2>Which promises did each method catch?</h2>
+              <p class="dim" id="sample" aria-live="polite">Checking the saved predictions…</p>
+            </div>
+            <div class="pick">
+              <label
+                >Sample
+                <select id="sample-set">
+                  <option value="Challenge">Challenge · 30</option>
+                  <option value="Development">Development · 90</option>
+                  <option value="All">All turns · 120</option>
+                </select>
+              </label>
+              <label
+                >Language
+                <select id="group-set">
+                  <option value="All">All types</option>
+                  <option>Direct</option>
+                  <option>Paraphrase</option>
+                  <option>Multiple</option>
+                  <option>No promise</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div id="scores"></div>
+          <p id="finding" class="callout" aria-live="polite"></p>
+          <details class="method">
+            <summary>Scoring and model details</summary>
+            <p>
+              Each turn is scored alone. A match requires both the action and its topic on the same line. A
+              wrong pair costs one miss and one extra. Duplicates are extras. The test covers six action
+              types and sixteen topics. It excludes dates, identity and delivery evidence.
+            </p>
+            <p>
+              Precision is the share of predictions that match. Recall is the share of labeled commitments
+              found. F1 is their harmonic mean. A dash means the denominator is zero.
+            </p>
+            <p>
+              The rules were refined on 90 synthetic turns. The 30 challenge turns were written after the
+              rules and prompt were fixed. Both sets are illustrative and lack independent human validation.
+            </p>
+            <p>
+              Python ran Qwen2.5-1.5B-Instruct Q4_K_M locally with constrained output. This page replays
+              that run and the original rules, and calculates the current rules in your browser. Edits in
+              Call review stay separate.
+            </p>
+            <p>
+              <a href="https://github.com/elenamoseyko/Leadthread-AI/blob/main/EVALUATION.md"
+                >Reproduce the comparison</a
+              >
+              · <a href="qwen-run.json" target="_blank" rel="noopener">Model output and prompt</a>
+            </p>
+          </details>
+        </div>
+        <section class="panel inset explorer">
+          <div class="rowline">
+            <div>
+              <h2>Inspect the evidence</h2>
+              <p class="dim" id="sample-count"></p>
+            </div>
+            <label class="focusselect"
+              >Show
+              <select id="error-set">
+                <option value="differences">Different predictions</option>
+                <option value="missed">Missed by current rules</option>
+                <option value="recovered">Recovered since original</option>
+                <option value="llm">Missed by the LLM</option>
+                <option value="extra">Extra predictions</option>
+                <option value="all">All selected turns</option>
+              </select>
+            </label>
+          </div>
+          <div class="investigate">
+            <div id="turns"></div>
+            <div id="evidence-card" aria-live="polite"></div>
+          </div>
         </section>
       </div>
-      <div id="status" role="status"></div>
+      <div id="roi" hidden></div>
     </main>
     <footer class="wrap">
-      <span data-icon="shield">Local simulation. No email is sent and no live CRM is connected.</span>
+      <span data-icon="shield">Synthetic data only. No email is sent and no live CRM is connected.</span>
       <a href="https://github.com/elenamoseyko" target="_blank" rel="noopener">Built by Elena Moseyko</a>
     </footer>
     <dialog id="modal" aria-labelledby="dialogTitle">

@@ -329,5 +329,280 @@
         "experience": []
       }
     ]
+  },
+  {
+    "company": "Mariner Supply",
+    "lead": "Kit Wong",
+    "email": "kit@mariner.example",
+    "seller": "Jules Reed",
+    "meeting": {
+      "id": "intro-call",
+      "lead_email": "kit@mariner.example",
+      "seller_names": [
+        "Jules Reed"
+      ],
+      "summary": "Two documents, different deadlines",
+      "meeting_date": "2026-10-05T12:00:00Z",
+      "participants": [
+        "Jules Reed",
+        "Kit Wong"
+      ],
+      "transcript": [
+        {
+          "id": "line-1",
+          "speaker": "Kit Wong",
+          "text": "Could we see the controls and pricing before tomorrow's review?"
+        },
+        {
+          "id": "line-2",
+          "speaker": "Jules Reed",
+          "text": "I'll get you our full security documentation pack by the end of today. I'll also send the pricing sheet by Tuesday."
+        },
+        {
+          "id": "line-3",
+          "speaker": "Kit Wong",
+          "text": "I'll review the security documents next week."
+        }
+      ]
+    },
+    "messages": [
+      {
+        "id": "inquiry",
+        "sender": "kit@mariner.example",
+        "recipient": "sales@leadthread.ai",
+        "subject": "Pricing inquiry for Mariner Supply",
+        "body": "I'm Kit Wong at Mariner Supply. Could you share information on pricing and a demo?",
+        "timestamp": "2026-10-05T09:00:00Z"
+      },
+      {
+        "id": "outbound-1",
+        "sender": "jules.reed@leadthread.ai",
+        "recipient": "kit@mariner.example",
+        "subject": "Pricing for your review",
+        "body": "The agreed pricing sheet is attached. We have not sent the security documentation yet.",
+        "timestamp": "2026-10-06T17:00:00Z",
+        "attachments": [
+          "pricing-sheet.pdf"
+        ]
+      }
+    ],
+    "asOf": "2026-10-08T20:00:00Z",
+    "profiles": [
+      {
+        "id": "lead",
+        "name": "Kit Wong",
+        "company": "Mariner Supply",
+        "title": "Head of operations",
+        "experience": []
+      }
+    ]
+  },
+  {
+    "company": "Slate Freight",
+    "lead": "Dev Shah",
+    "email": "dev@slate.example",
+    "seller": "Caro Reed",
+    "meeting": {
+      "id": "intro-call",
+      "lead_email": "dev@slate.example",
+      "seller_names": [
+        "Caro Reed"
+      ],
+      "summary": "Conditional contract and a completed transfer",
+      "meeting_date": "2026-10-12T12:00:00Z",
+      "participants": [
+        "Caro Reed",
+        "Dev Shah"
+      ],
+      "transcript": [
+        {
+          "id": "line-1",
+          "speaker": "Dev Shah",
+          "text": "What happens if we need an agreement by Thursday?"
+        },
+        {
+          "id": "line-2",
+          "speaker": "Caro Reed",
+          "text": "If legal agrees, I'll send the contract by Wednesday. You'll have the presentation deck in your inbox tomorrow."
+        },
+        {
+          "id": "line-3",
+          "speaker": "Dev Shah",
+          "text": "I will sign the NDA next Tuesday."
+        }
+      ]
+    },
+    "messages": [
+      {
+        "id": "inquiry",
+        "sender": "dev@slate.example",
+        "recipient": "sales@leadthread.ai",
+        "subject": "Pricing inquiry for Slate Freight",
+        "body": "I'm Dev Shah at Slate Freight. Could you share information on pricing and a demo?",
+        "timestamp": "2026-10-12T09:00:00Z"
+      },
+      {
+        "id": "outbound-1",
+        "sender": "caro.reed@leadthread.ai",
+        "recipient": "dev@slate.example",
+        "subject": "Slides from yesterday",
+        "body": "Sharing the presentation deck from the workshop.",
+        "timestamp": "2026-10-13T17:00:00Z",
+        "attachments": [
+          "slides.pdf"
+        ]
+      }
+    ],
+    "asOf": "2026-10-15T20:00:00Z",
+    "profiles": [
+      {
+        "id": "lead",
+        "name": "Dev Shah",
+        "company": "Slate Freight",
+        "title": "Head of operations",
+        "experience": []
+      }
+    ]
+  },
+  {
+    "company": "Poppy Harbor",
+    "lead": "Sofia Bell",
+    "email": "sofia@poppy.example",
+    "seller": "Evan Yu",
+    "meeting": {
+      "id": "intro-call",
+      "lead_email": "sofia@poppy.example",
+      "seller_names": [
+        "Evan Yu"
+      ],
+      "summary": "A correction changes the evidence",
+      "meeting_date": "2026-10-19T12:00:00Z",
+      "participants": [
+        "Evan Yu",
+        "Sofia Bell"
+      ],
+      "transcript": [
+        {
+          "id": "line-1",
+          "speaker": "Evan Yu",
+          "text": "We'll pass along the customer references today and the recording on Wednesday."
+        },
+        {
+          "id": "line-2",
+          "speaker": "Sofia Bell",
+          "text": "I’ll take a look at the recording on Friday."
+        },
+        {
+          "id": "line-3",
+          "speaker": "Evan Yu",
+          "text": "We won't send a new quote this week."
+        }
+      ]
+    },
+    "messages": [
+      {
+        "id": "inquiry",
+        "sender": "sofia@poppy.example",
+        "recipient": "sales@leadthread.ai",
+        "subject": "Pricing inquiry for Poppy Harbor",
+        "body": "I'm Sofia Bell at Poppy Harbor. Could you share information on pricing and a demo?",
+        "timestamp": "2026-10-19T09:00:00Z"
+      },
+      {
+        "id": "outbound-1",
+        "sender": "evan.yu@leadthread.ai",
+        "recipient": "sofia@poppy.example",
+        "subject": "References",
+        "body": "Our references are attached.",
+        "timestamp": "2026-10-19T17:00:00Z",
+        "attachments": []
+      },
+      {
+        "id": "outbound-2",
+        "sender": "evan.yu@leadthread.ai",
+        "recipient": "sofia@poppy.example",
+        "subject": "Correction",
+        "body": "Here is the missing file.",
+        "timestamp": "2026-10-20T17:00:00Z",
+        "attachments": [
+          "references.pdf"
+        ]
+      },
+      {
+        "id": "outbound-3",
+        "sender": "evan.yu@leadthread.ai",
+        "recipient": "sofia@poppy.example",
+        "subject": "Recording",
+        "body": "You'll find our recording attached.",
+        "timestamp": "2026-10-21T17:00:00Z",
+        "attachments": []
+      }
+    ],
+    "asOf": "2026-10-23T20:00:00Z",
+    "profiles": [
+      {
+        "id": "lead",
+        "name": "Sofia Bell",
+        "company": "Poppy Harbor",
+        "title": "Head of operations",
+        "experience": []
+      }
+    ]
+  },
+  {
+    "company": "Birch Market",
+    "lead": "Maya Ellis",
+    "email": "maya@birch.example",
+    "seller": "Nico Hall",
+    "meeting": {
+      "id": "intro-call",
+      "lead_email": "maya@birch.example",
+      "seller_names": [
+        "Nico Hall"
+      ],
+      "summary": "Request, quotation and hypothetical",
+      "meeting_date": "2026-10-26T12:00:00Z",
+      "participants": [
+        "Nico Hall",
+        "Maya Ellis"
+      ],
+      "transcript": [
+        {
+          "id": "line-1",
+          "speaker": "Maya Ellis",
+          "text": "Can you send the invoice tomorrow?"
+        },
+        {
+          "id": "line-2",
+          "speaker": "Nico Hall",
+          "text": "Our template says “I will send the invoice.” We might share a contract later."
+        },
+        {
+          "id": "line-3",
+          "speaker": "Maya Ellis",
+          "text": "I can't promise that I'll sign the agreement."
+        }
+      ]
+    },
+    "messages": [
+      {
+        "id": "inquiry",
+        "sender": "maya@birch.example",
+        "recipient": "sales@leadthread.ai",
+        "subject": "Pricing inquiry for Birch Market",
+        "body": "I'm Maya Ellis at Birch Market. Could you share information on pricing and a demo?",
+        "timestamp": "2026-10-26T09:00:00Z"
+      }
+    ],
+    "asOf": "2026-10-30T20:00:00Z",
+    "profiles": [
+      {
+        "id": "lead",
+        "name": "Maya Ellis",
+        "company": "Birch Market",
+        "title": "Head of operations",
+        "experience": []
+      }
+    ]
   }
 ]

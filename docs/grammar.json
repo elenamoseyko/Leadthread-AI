@@ -1,5 +1,5 @@
 {
-  "commit": "\\b(?:i|we)(?:'ll|\\s+(?:will|shall|can commit to|promise to|commit to|am going to|are going to)|'m going to|'re going to)\\s+(?:(?:also|personally|definitely|then|both)\\s+)*",
+  "commit": "\\b(?:i|we|my team|our team)(?:'ll|\\s+(?:will|shall|can commit to|promise to|commit to|am going to|are going to)|'m going to|'re going to)\\s+(?:(?:also|personally|definitely|then|both)\\s+)*",
   "verbs": "send|share|email|forward|deliver|provide|circulate|upload|submit|attach|prepare|draft|create|write|revise|update|review|evaluate|check|confirm|sign|approve|return|arrange|schedule|book|organize|set up|coordinate|complete|publish|finalize|call|invite|introduce|present|follow up|get back|investigate|validate|connect|issue",
   "transfer": [
     "send",
@@ -16,15 +16,15 @@
   ],
   "delivery": "\\b(?:attached|sent|enclosed|shared|emailed|forwarded|uploaded|delivered|submitted|provided|here(?:'s| is| are)|please find|sending|sharing)\\b",
   "negative": "\\b(?:no|never|not|missing|without|forgot|missed|pending|unable|waiting|cannot|can't|haven't|hasn't|didn't|wasn't|won't|yet to|will|would|could|should|might|can|may|please send|intend to|plan to|going to|if you|did you|you sent|have you|have i|have we|(?:i|we)'ll|(?:i|we) haven't|still need)\\b",
-  "time": "\\b(?:(?:by|before|on|within|in)\\s+)?(?:the end of (?:the )?|end of |eod )?(today|tonight|tomorrow|eod|next week|(?:next |this )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\\d{4}-\\d{2}-\\d{2}|\\d{1,2} days?)\\b",
+  "time": "\\b(?:(?:by|before|on|within|in)\\s+)?(?:the end of (?:the )?|end of |eod )?(today|tonight|noon|end of day|close of business|tomorrow|eod|cob|this afternoon|this evening|next week|(?:next |this )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\\d{4}-\\d{2}-\\d{2}|\\d{1,2} days?)\\b",
   "topics": {
     "pricing": [
       "enterprise pricing details",
-      "pricing|price (?:list|sheet|quote)|quote|quotation|rate card|fee schedule"
+      "pricing|price (?:list|sheet|quote)|quote|quotation|rate card|fee schedule|cost estimate"
     ],
     "security": [
       "security documentation pack",
-      "security (?:documentation|documents?|docs?|pack|materials|bundle)|compliance (?:documents?|pack)"
+      "security (?:documentation|documents?|docs?|pack|materials|packet|bundle)|compliance (?:documents?|pack)"
     ],
     "soc2": [
       "SOC 2 report",
@@ -96,5 +96,86 @@
     "update": "updated",
     "draft": "drafted"
   },
-  "quoted": "^\\s*(?:>|on .+ wrote:|[- ]*original message[- ]*)"
+  "quoted": "^\\s*(?:>|on .+ wrote:|[- ]*original message[- ]*)",
+  "quoted_promise": "[\"“][^\"”\\n]*(?:\\b(?:i|we)(?:'ll| will)\\b)[^\"”\\n]*[\"”]",
+  "uncertain": "\\b(?:might|maybe|possibly|probably|perhaps|hypothetically|unless|(?:once|after|pending|until|assuming)\\b[^.?!;]{0,70}\\b(?:legal|approv\\w*|consent|signs? off|sign.off|permission|clearance)|provided that|subject to|only if|if we can get (?:approval|permission|sign.?off|clearance|legal|funding)|if (?!we can (?:get|proceed)\\b)|(?:can't|cannot|don't|won't|not|never) (?:promise|guarantee|say|confirm|think|sure)|(?:said|says|thought|wrote|claimed|heard|asked|told me|suggested)[ ,]+(?:that )?(?:i|we)(?:'ll| will)|(?:hope|wish) (?:that )?(?:we|i)(?:'ll| will))\\b",
+  "rewrite": [
+    [
+      "^(?=(?:the |this |our |your )?[\\w -]{1,55} review is on (?:me|us)\\b)",
+      "we will review "
+    ],
+    [
+      "^(?=(?:the |this |our |your )?[\\w -]{1,55} will come from (?:me|us)\\b)",
+      "we will send "
+    ],
+    [
+      "\\b(?:pencil in|line up|lock in)\\b",
+      "schedule"
+    ],
+    [
+      "\\b(?:run through|read through)\\b",
+      "review"
+    ],
+    [
+      "\\bmake sure (?:you|your team) (?:receive|receives|get|gets|have|has)\\b",
+      "send"
+    ],
+    [
+      "\\b(?:get|send) (?:you|your team) (?:started|ready|connected|set up|to\\b)(?= )",
+      "help"
+    ],
+    [
+      "\\b(?:you can )?count on (?:me|us) to\\b",
+      "we will"
+    ],
+    [
+      "\\byou(?:'ll| will) have (?=[^.;?!]*\\bin your inbox\\b)",
+      "we will send "
+    ],
+    [
+      "\\b(?:get|shoot|drop) (?:you(?: all)?|your team|them) (?!to |started\\b|set up\\b|in touch\\b|connected\\b|ready\\b|access to\\b)(?:a copy of )?",
+      "send "
+    ],
+    [
+      "\\bget (?!back\\b)(?=[^.;?!]*\\b(?:over )?to (?:you|your team|them)\\b)",
+      "send "
+    ],
+    [
+      "\\b(?:pass (?:along|on)|send across|hand over|be sending|be sharing|be emailing)\\b",
+      "send"
+    ],
+    [
+      "\\bhave (?=[^.;?!]*\\bin your inbox\\b)",
+      "send "
+    ],
+    [
+      "\\b(?:take a look at|go over|look over|be reviewing)\\b",
+      "review"
+    ],
+    [
+      "\\b(?:take care of signing|be signing)\\b",
+      "sign"
+    ],
+    [
+      "\\bput together\\b",
+      "prepare"
+    ],
+    [
+      "^expect (?=[^.;?!]{1,90}\\bfrom (?:me|us)\\b)",
+      "we will send "
+    ],
+    [
+      "\\bmake sure (?=[^.;?!]{1,90}\\breaches your inbox\\b)",
+      "send "
+    ],
+    [
+      "\\bput (?=[^.;?!]{1,80}\\btogether\\b)",
+      "prepare "
+    ],
+    [
+      "^leave (?=[^.;?!]{1,80}\\breview with (?:me|us)\\b)",
+      "we will review "
+    ]
+  ],
+  "transfer_tail": "\\s+(?:(?:over )?to (?:you|your team|them)|in your inbox|reaches your inbox|(?:will come )?from (?:me|us)|later|after (?:this|the) call)\\b"
 }

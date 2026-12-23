@@ -1,0 +1,248 @@
+{
+  "commit": "93a4005a66098b532673ca3980c31471cc030cf1",
+  "input_sha256": "3a44dd13d6052a40d771473716ce8702e11361043749a5a4407d53d428344f0a",
+  "outputs": {
+    "T01": [],
+    "T02": [],
+    "T03": [
+      "review:security"
+    ],
+    "T04": [
+      "send:pricing",
+      "prepare:proposal"
+    ],
+    "T05": [],
+    "T06": [],
+    "T07": [
+      "schedule:demo"
+    ],
+    "T08": [],
+    "T09": [
+      "send:contract"
+    ],
+    "T10": [
+      "review:contract",
+      "sign:nda"
+    ],
+    "T11": [],
+    "T12": [],
+    "T13": [],
+    "T14": [],
+    "T15": [],
+    "T16": [
+      "send:soc2"
+    ],
+    "T17": [
+      "confirm:timeline"
+    ],
+    "T18": [],
+    "T19": [
+      "sign:dpa"
+    ],
+    "T20": [],
+    "T21": [],
+    "T22": [],
+    "T23": [
+      "review:invoice",
+      "confirm:pricing"
+    ],
+    "T24": [
+      "send:contract"
+    ],
+    "T25": [
+      "send:questionnaire"
+    ],
+    "T26": [],
+    "T27": [
+      "send:sandbox"
+    ],
+    "T28": [
+      "review:nda"
+    ],
+    "T29": [
+      "schedule:demo",
+      "send:recording"
+    ],
+    "T30": [
+      "send:invoice"
+    ],
+    "T31": [],
+    "T32": [],
+    "T33": [
+      "send:deck"
+    ],
+    "T34": [
+      "sign:contract"
+    ],
+    "T35": [
+      "send:roadmap",
+      "send:timeline"
+    ],
+    "T36": [],
+    "T37": [],
+    "T38": [
+      "review:roadmap"
+    ],
+    "T39": [],
+    "T40": [
+      "review:deck",
+      "sign:contract"
+    ],
+    "T41": [],
+    "T42": [],
+    "T43": [],
+    "T44": [],
+    "T45": [
+      "prepare:timeline"
+    ],
+    "T46": [],
+    "T47": [],
+    "T48": [
+      "send:recording",
+      "send:proposal",
+      "send:references"
+    ],
+    "T49": [],
+    "T50": [],
+    "T51": [
+      "review:proposal"
+    ],
+    "T52": [
+      "prepare:pricing",
+      "send:contract"
+    ],
+    "T53": [
+      "send:nda"
+    ],
+    "T54": [],
+    "T55": [
+      "schedule:demo"
+    ],
+    "T56": [
+      "send:invoice"
+    ],
+    "T57": [],
+    "T58": [
+      "confirm:demo",
+      "review:soc2"
+    ],
+    "T59": [],
+    "T60": [],
+    "T61": [],
+    "T62": [],
+    "T63": [],
+    "T64": [
+      "send:references"
+    ],
+    "T65": [
+      "sign:contract"
+    ],
+    "T66": [
+      "schedule:demo",
+      "send:nda"
+    ],
+    "T67": [
+      "confirm:pricing"
+    ],
+    "T68": [],
+    "T69": [],
+    "T70": [
+      "send:pricing",
+      "prepare:timeline"
+    ],
+    "T71": [],
+    "T72": [],
+    "T73": [],
+    "T74": [
+      "sign:dpa"
+    ],
+    "T75": [],
+    "T76": [],
+    "T77": [
+      "send:questionnaire",
+      "schedule:demo"
+    ],
+    "T78": [
+      "send:roadmap"
+    ],
+    "T79": [
+      "prepare:proposal"
+    ],
+    "T80": [],
+    "T81": [],
+    "T82": [
+      "review:recording",
+      "sign:contract"
+    ],
+    "T83": [],
+    "T84": [],
+    "T85": [],
+    "T86": [],
+    "T87": [
+      "send:contract",
+      "send:timeline"
+    ],
+    "T88": [],
+    "T89": [],
+    "T90": [],
+    "T91": [],
+    "T92": [],
+    "T93": [
+      "review:soc2"
+    ],
+    "T94": [
+      "prepare:proposal",
+      "send:questionnaire"
+    ],
+    "T95": [],
+    "T96": [
+      "send:pricing"
+    ],
+    "T97": [],
+    "T98": [],
+    "T99": [
+      "review:contract",
+      "send:nda"
+    ],
+    "T100": [
+      "schedule:demo"
+    ],
+    "T101": [],
+    "T102": [],
+    "T103": [],
+    "T104": [
+      "confirm:timeline"
+    ],
+    "T105": [],
+    "T106": [
+      "sign:contract"
+    ],
+    "T107": [
+      "send:sandbox",
+      "send:deck"
+    ],
+    "T108": [],
+    "T109": [],
+    "T110": [],
+    "T111": [
+      "review:invoice"
+    ],
+    "T112": [
+      "confirm:pricing",
+      "prepare:invoice"
+    ],
+    "T113": [],
+    "T114": [],
+    "T115": [],
+    "T116": [
+      "send:questionnaire"
+    ],
+    "T117": [
+      "sign:contract",
+      "send:timeline"
+    ],
+    "T118": [],
+    "T119": [],
+    "T120": []
+  }
+}

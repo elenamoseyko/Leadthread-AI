@@ -116,7 +116,9 @@ const section = (title, description) =>
 const empty = (title, description) =>
   `<div class="empty"><h3>${esc(title)}</h3><p>${esc(description)}</p></div>`
 const byStatus = (key) =>
-  state.items.filter((a) => key === "all" || a.status === key || (key === "PENDING" && a.status === "REVIEW"))
+  state.items.filter(
+    (a) => key === "all" || a.status === key || (key === "PENDING" && a.status === "REVIEW"),
+  )
 const locked = () => state.identity.length > 0
 const avatar = (name, role) => `<span class="avatar ${role}">${esc(initials(name))}</span>${esc(name)}`
 const message = (
@@ -297,10 +299,17 @@ function reviewIdentity() {
 function showTimeline() {
   const meeting = state.data.meeting
   const rows = state.data.messages.map((m) => [m.timestamp, message(m)])
+  const transcript = meeting.transcript
+    .map((t) => {
+      const actions = state.items.filter((a) => a.evidence === t.id).map((a) => a.description)
+      const found = actions.length ? actions.join(" · ") : "No action extracted"
+      return `<p><strong>${esc(t.speaker)}</strong> · ${esc(t.id)}<br>${esc(t.text)}<br><small class="accent">${esc(found)}</small></p>`
+    })
+    .join("")
   rows.push([
     meeting.meeting_date,
     `<div class="block"><p class="kicker">Call · ${fmt(meeting.meeting_date)}</p><h3>${esc(meeting.summary)}</h3>
-    ${meeting.transcript.map((t) => `<p><strong>${esc(t.speaker)}</strong> · ${esc(t.id)}<br>${esc(t.text)}</p>`).join("")}</div>`,
+    ${transcript}</div>`,
   ])
   showDialog(
     "Relationship timeline",
@@ -396,11 +405,11 @@ const actions = {
       "<p>LeadThread checks what a sales team promised against its follow-up emails.</p>" +
         section(
           "1. Inspect the evidence",
-          "Select a commitment. Read the call excerpt and expand the emails checked for delivery.",
+          "Select a commitment and expand the emails checked for delivery. In Timeline, compare the full call with the extracted list to catch omissions.",
         ) +
         section(
           "2. Resolve identity",
-          "When more than one profile fits, select a contact or defer. Until then both approvals remain locked.",
+          "In Aether Dynamics two people match David. Choose Defer and inspect the evidence. CRM changes and the draft stay locked until you confirm a contact.",
         ) +
         section(
           "3. Review each action",
@@ -409,6 +418,10 @@ const actions = {
         section(
           "4. Test a different outcome",
           "Edit the source text or choose another account. Rules cover explicit English promises. Missing evidence can also mean a missing email. This is a review aid.",
+        ) +
+        section(
+          "5. Compare quality and cost",
+          "Rules vs. LLM shows predictions from a recorded model run. ROI calculator lets you price review time and model usage. Neither tool changes the account.",
         ) +
         '<p class="muted">All data is synthetic. The demo runs in this browser tab. Reload to clear all changes.</p>',
     ),

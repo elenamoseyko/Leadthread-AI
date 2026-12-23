@@ -13,6 +13,7 @@ RULES = json.loads(
 )
 INTENT = re.compile(RULES["commit"], re.I)
 VERB = re.compile(r"^(" + RULES["verbs"] + r")\b\s*(?:over\s+)?", re.I)
+REWRITES = [(re.compile(pattern, re.I), value) for pattern, value in RULES["rewrite"]]
 WHEN = re.compile(RULES["time"], re.I)
 TOPICS = {k: re.compile(r"\b(?:" + row[1] + r")\b", re.I) for k, row in RULES["topics"].items()}
 WEEK = "monday tuesday wednesday thursday friday saturday sunday".split()
@@ -70,10 +71,13 @@ def clean_object(text):
 
 def promises(text):
     """Split statements into promises, including lists and conjoined verbs."""
-    text = text.replace("’", "'")
+    text = re.sub(RULES["quoted_promise"], "", text.replace("’", "'"), flags=re.I)
     for sentence in re.findall(r"[^.!?;\n]+[.!?;]?", text):
-        if sentence.endswith("?") or re.search(r"\b(?:might|maybe|hypothetically)\b", sentence, re.I):
+        if sentence.endswith("?") or re.search(RULES["uncertain"], sentence, re.I):
             continue
+        sentence = " ".join(sentence.split())
+        for pattern, replacement in REWRITES:
+            sentence = pattern.sub(replacement, sentence)
         parts = INTENT.split(sentence)
         for phrase in parts[1:]:
             if not VERB.match(phrase):
@@ -87,16 +91,20 @@ def promises(text):
                     continue
                 verb = match[1].lower()
                 obj = clause[match.end() :]
-                deadline = WHEN.search(obj)
                 obj = re.split(r"\b(?:but|except|although|and not|and won't)\b", obj, flags=re.I)[0]
                 if re.search(r"\b(?:nothing|neither|never|no|not|instead of)\b", obj, re.I):
                     continue
+                if verb in RULES["transfer"]:
+                    obj = re.sub(RULES["transfer_tail"], "", obj, flags=re.I)
+                deadline = WHEN.search(obj)
                 pieces = (
                     re.split(r",\s*(?:and\s+)?|\s+and\s+", obj, flags=re.I)
                     if verb in RULES["transfer"]
                     else [obj]
                 )
                 for piece in pieces:
+                    if not piece.strip(" ,;-."):
+                        continue
                     label = clean_object(piece)
                     if not label or label.lower() in {"you", "it", "them", "that", "these"}:
                         label = "requested materials" if verb == "review" else ""

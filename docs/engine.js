@@ -34,25 +34,34 @@ export function extract(g, meeting) {
   const verb = new RegExp("^(" + g.verbs + ")\\b\\s*(?:over\\s+)?", "i")
   const intent = new RegExp(g.commit, "i")
   const split = new RegExp("\\s*(?:,|\\band\\b|\\bthen\\b)\\s+(?=(?:" + g.verbs + ")\\b)", "i")
+  const rewrites = g.rewrite.map(([pattern, replacement]) => [new RegExp(pattern, "ig"), replacement])
   const actions = []
   for (const line of meeting.transcript) {
     const role = line.role || (meeting.seller_names.includes(line.speaker) ? "seller" : "buyer")
     const seen = new Set()
-    const sentences = line.text.replaceAll("’", "'").match(/[^.!?;\n]+[.!?;]?/g) || []
+    const sentences =
+      line.text
+        .replaceAll("’", "'")
+        .replace(new RegExp(g.quoted_promise, "ig"), "")
+        .match(/[^.!?;\n]+[.!?;]?/g) || []
     for (const sentence of sentences) {
-      if (sentence.endsWith("?") || /\b(might|maybe|hypothetically)\b/i.test(sentence)) continue
-      for (const phrase of sentence.split(intent).slice(1)) {
+      if (sentence.endsWith("?") || new RegExp(g.uncertain, "i").test(sentence)) continue
+      let normalized = sentence.trim().replace(/\s+/g, " ")
+      for (const [pattern, replacement] of rewrites) normalized = normalized.replace(pattern, replacement)
+      for (const phrase of normalized.split(intent).slice(1)) {
         if (!verb.test(phrase)) continue
         for (const clause of phrase.split(split)) {
           const match = clause.match(verb)
           if (!match) continue
           const action = match[1].toLowerCase()
           const body = clause.slice(match[0].length)
-          const due = deadline(body.match(new RegExp(g.time, "i"))?.[1], meeting.meeting_date)
-          const obj = body.split(/\b(?:but|except|although|and not|and won't)\b/i)[0]
+          let obj = body.split(/\b(?:but|except|although|and not|and won't)\b/i)[0]
           if (/\b(nothing|neither|never|no|not|instead of)\b/i.test(obj)) continue
+          if (transfer(g, action)) obj = obj.replace(new RegExp(g.transfer_tail, "ig"), "")
+          const due = deadline(obj.match(new RegExp(g.time, "i"))?.[1], meeting.meeting_date)
           const pieces = transfer(g, action) ? obj.split(/,\s*(?:and\s+)?|\s+and\s+/i) : [obj]
           for (const piece of pieces) {
+            if (!piece.replace(/[ .;,-]/g, "")) continue
             let label = piece
               .replace(new RegExp(g.time, "ig"), "")
               .split(/\s+(?:so that|once|as soon as|and let you know|if we|if you|after we)\b/i)[0]

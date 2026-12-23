@@ -19,6 +19,10 @@
       ["nda", "seller", "2026-09-14", "MISSED", "line-2", null],
       ["", "seller", "2026-09-16", "MISSED", "line-2", null],
       ["proposal", "buyer", "2026-09-21", "PENDING", "line-3", null]
-    ]
+    ],
+    "Mariner Supply": [["security", "seller", "2026-10-05", "MISSED", "line-2", null], ["pricing", "seller", "2026-10-06", "COMPLETED", "line-2", "outbound-1"], ["security", "buyer", "2026-10-12", "PENDING", "line-3", null]],
+    "Slate Freight": [["deck", "seller", "2026-10-13", "COMPLETED", "line-2", "outbound-1"], ["nda", "buyer", "2026-10-20", "PENDING", "line-3", null]],
+    "Poppy Harbor": [["references", "seller", "2026-10-19", "COMPLETED", "line-1", "outbound-2"], ["recording", "seller", "2026-10-21", "REVIEW", "line-1", "outbound-3"], ["recording", "buyer", "2026-10-23", "PENDING", "line-2", null]],
+    "Birch Market": []
   }
 }
